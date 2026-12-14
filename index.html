@@ -126,7 +126,27 @@ dialog::backdrop{background:rgba(8,14,16,.55)}
 body.rep>*:not(#report):not(dialog){display:none}
 body.rep #report{display:block}
 body.rep{padding-bottom:0;background:#fff}
-@media print{#report .tools{display:none}#report{padding:0}#report .day-block{break-inside:avoid-page}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+html,body{background:#fff!important;width:auto!important;padding:0!important;margin:0!important;overflow:visible!important}
+#report{padding:0!important;width:auto!important;max-width:none!important;font-size:10.5pt;line-height:1.4}
+#report .tools{display:none}
+#report h1{font-size:19pt}#report h2{font-size:13pt;break-after:avoid}#report h3{font-size:11pt;break-after:avoid}
+#report .scroll{overflow:visible!important}
+#report table{width:100%;table-layout:auto;font-size:9pt;word-break:break-word;overflow-wrap:anywhere}
+#report thead{display:table-header-group}#report tr{break-inside:avoid}
+#report .day-block{break-inside:auto}
+#report .ph{gap:4mm}#report .ph img{width:55mm!important;max-height:75mm;break-inside:avoid}
+#report .msheet .plat1{break-inside:avoid}
+}
+#report .msheet{max-width:760px;margin:auto}
+#report .msheet h1{font-size:34px;text-align:center;margin:6px 0 2px;color:#05066f}
+#report .msheet .dt{text-align:center;color:#555;margin-bottom:22px}
+#report .msheet .plat1{border-top:1px solid #ccc;padding:14px 4px}
+#report .msheet .plat1 b{font-size:21px}
+#report .msheet .al{font-size:14px;margin-top:4px}
+#report .msheet .or{font-size:13px;color:#333;margin-top:2px}
+#report .msheet .note{margin-top:26px;border-top:2px solid #05066f;padding-top:10px;font-size:13px;color:#333}
 @media(max-width:520px){.equip{grid-template-columns:minmax(0,1fr) 92px 70px 44px}}
 @media(prefers-reduced-motion:no-preference){.act,.day{transition:transform .12s}.act:active,.day:active{transform:scale(.98)}}
 .rappel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bads);color:var(--ink);border:1px solid var(--bad);border-radius:14px;padding:12px 14px;margin-bottom:14px}
@@ -141,6 +161,8 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
 .lock b{color:var(--warn)}
 .act[aria-disabled=true]{opacity:.45}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:20;max-width:90vw;display:none}
+.progl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:-6px 2px 6px}.progl b{color:var(--pri)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:0 2px 16px}.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
 .tag.wa{background:var(--warns);color:var(--warn)}
 .ncard{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
 .ncard .equip{margin-top:0}
@@ -175,6 +197,7 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
 
 <main id="v-jour">
   <div class="status" id="status"></div>
+  <div id="prog"></div>
   <div id="gate"></div>
   <div id="rappel"></div>
   <div id="demoBar"></div>
@@ -422,6 +445,10 @@ function renderJour(){
   $('#status').innerHTML=`<div><b>${L.length}</b><div class="lab">enregistrement${L.length>1?'s':''}<br>${day===today()?"aujourd'hui":frShort(day)}</div></div><div class="sep"></div>
   <div><b style="color:${ko.length?'var(--bad)':'var(--ok)'}">${ko.length}</b><div class="lab">non-conformité${ko.length>1?'s':''}<br>${koOpen.length?koOpen.length+' sans action notée':'traitée'+(ko.length>1?'s':'')}</div></div>`;
   const cnt=k=>L.filter(e=>e.k===k).length;const nd=netDue(day);
+  {const tot=(S.equip||[]).length+((S.net||[]).filter(q=>q.freq==='jour').length)+2;
+   const doneN=eqDone.size+((S.net||[]).filter(q=>q.freq==='jour').length-nd.filter(q=>q.freq==='jour').length)+(cnt('hyg')?1:0)+(cnt('menu')?1:0);
+   const pct=tot?Math.min(100,Math.round(doneN/tot*100)):0;
+   $('#prog').innerHTML=day===today()?`<div class="progl"><span>Journée : <b>${pct} %</b> faite</span><span>${doneN} sur ${tot}</span></div><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:'';}
   const A=[
     {k:'temp',t:'Températures',s:'Frigo, congélateur, maintien au chaud',n:left?left+' relevé'+(left>1?'s':'')+' en retard':(next?'Prochain : '+next.nom.toLowerCase()+' à '+next.h:'Tout est relevé'),todo:left>0},
     {k:'recep',t:'Livraison',s:'Photo du bon ou de la facture',n:cnt('recep')?cnt('recep')+' notée'+(cnt('recep')>1?'s':''):'Aucune pour l’instant'},
@@ -442,10 +469,10 @@ function itemHTML(e){
   const eq=S.equip.find(q=>q.id===e.eq);
   if(e.k==='temp'){t=(eq?eq.nom:e.eqNom||'Appareil')+' : '+fmtT(e.v);s=(e.moNom?e.moNom+' · ':'')+(e.ok?'Conforme (seuil '+(eq?seuilTxt(eq):'')+')':'Action : '+(e.act||'à noter'));tag=e.ok?'<span class="tag ok">Conforme</span>':'<span class="tag ko">Hors seuil</span>'}
   if(e.k==='recep'){t='Livraison · '+(e.four||'Fournisseur');s=[e.prod,e.tp!=null?'produit à '+fmtT(e.tp):'',e.ok===false?'Action : '+(e.act||'à noter'):''].filter(Boolean).join(' · ');tag=e.ok===false?'<span class="tag ko">Non conforme</span>':'<span class="tag ok">Acceptée</span>'}
-  if(e.k==='etiq'){t='Étiquette · '+(e.prod||'Produit');s=[e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):''].filter(Boolean).join(' · ')||'Entamé ce jour';tag='<span class="tag info">Entamé</span>'}
+  if(e.k==='etiq'){t='Étiquette · '+(e.prod||'Produit');s=[e.cat,e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):''].filter(Boolean).join(' · ')||'Entamé ce jour';tag='<span class="tag info">Entamé</span>'}
   if(e.k==='menu'){t='Menu du jour';s=(e.plats||[]).map(p=>p.nom).join(' · ')||'Photo du menu';tag='<span class="tag info">'+(e.plats||[]).length+' plat'+((e.plats||[]).length>1?'s':'')+'</span>'}
   const X=extraItem(e);if(X){t=X.t;s=X.s;tag=X.tag}
-  return `<div class="item"><div class="h">${esc(e.t)}</div><div><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div>${ph.length?`<div class="thumbs">${ph.map(p=>`<img src="${p}" alt="Photo jointe">`).join('')}</div>`:''}<button class="del" data-edit="${esc(e.id)}">Modifier</button></div><div>${tag}</div></div>`;
+  return `<div class="item"><div class="h">${esc(e.t)}</div><div><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div>${ph.length?`<div class="thumbs">${ph.map(p=>`<img src="${p}" alt="Photo jointe">`).join('')}</div>`:''}<button class="del" data-edit="${esc(e.id)}">Modifier</button>${e.k==='menu'&&(e.plats||[]).length?` <button class="del" data-menu="${esc(e.id)}">Imprimer le menu (A4)</button>`:''}</div><div>${tag}</div></div>`;
 }
 
 /* ---------- formulaires ---------- */
@@ -454,12 +481,12 @@ const dlg=$('#dlg'),form=$('#form');
 const photoBlock=(lab)=>`<label>${lab}</label><label class="photo" style="margin:0"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>Prendre une photo<input type="file" accept="image/*" capture="environment" multiple id="fPh"></label><div class="previews" id="prev"></div>`;
 const drawPrev=()=>{const p=$('#prev');if(p)p.innerHTML=F.photos.map((s,i)=>`<figure><img src="${s}" alt="Photo ${i+1}"><button type="button" data-rmph="${i}" aria-label="Retirer la photo">×</button></figure>`).join('')};
 const segBlock=(id,lab,yes,no,val)=>`<label>${lab}</label><div class="seg" id="${id}"><button type="button" class="y" data-v="1" aria-pressed="${val===true}">${yes}</button><button type="button" class="n" data-v="0" aria-pressed="${val===false}">${no}</button></div>`;
-const footer=(del)=>`<div class="foot">${del?'<button type="button" class="btn ghost" id="fDel">Supprimer</button>':'<button type="button" class="btn ghost" id="fCancel">Annuler</button>'}<button type="submit" class="btn" id="fSave">Enregistrer</button></div>`;
+const footer=(del,more)=>`${more?'<div class="foot" style="border:0;padding-bottom:0"><button type="submit" class="btn sec" id="fSaveMore" style="width:100%">Enregistrer et photographier une autre étiquette</button></div>':''}<div class="foot">${del?'<button type="button" class="btn ghost" id="fDel">Supprimer</button>':'<button type="button" class="btn ghost" id="fCancel">Annuler</button>'}<button type="submit" class="btn" id="fSave">Enregistrer</button></div>`;
 const ACTS={temp:['Produits déplacés dans un autre frigo','Thermostat réglé, nouveau relevé dans 1 h','Produits sensibles jetés','Réparateur appelé'],recep:['Livraison refusée','Produit refusé, le reste accepté','Accepté avec réserve notée sur le bon','Fournisseur prévenu']};
 
 function openForm(k,e,mo){
   if(!accessState().write){toast(ACC&&ACC.siret?'Saisie bloquée : '+(WHY[accessState().why]||''):'Activez d’abord votre registre avec votre SIRET.');return}
-  F={mo:mo||(e&&e.mo)||(momOf(hm())||{}).id,k,id:e?e.id:null,photos:e?(e.photos||[]).slice():[],ok:e?e.ok:true,plats:e&&e.plats?JSON.parse(JSON.stringify(e.plats)):[],sel:[]};initF(k,e);
+  F={mo:mo||(e&&e.mo)||(momOf(hm())||{}).id,k,id:e?e.id:null,photos:e?(e.photos||[]).slice():[],ok:e?e.ok:true,plats:e&&e.plats?JSON.parse(JSON.stringify(e.plats)):[],sel:[]};initF(k,e);if(k==='etiq')F.cat=e?e.cat||'':'';F.fcat='';
   let h='';
   if(k==='temp'){
     const L=dayEntries(day).filter(x=>x.k==='temp');
@@ -481,6 +508,7 @@ function openForm(k,e,mo){
     h=`<h3>Étiquette</h3><p class="hint">Quand vous ouvrez un produit, photographiez son étiquette (nom, lot, DLC, estampille).</p>
     ${photoBlock('Étiquette du produit')}
     <label for="fProd">Produit</label><input type="text" id="fProd" value="${esc(e?.prod)}" placeholder="ex. Crème liquide 35 %">
+    <label>Catégorie <small>(pour retrouver vite vos produits)</small></label><div class="chips" id="catChips">${CATS.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${F.cat===c}">${esc(c)}</button>`).join('')}</div>
     <div class="row"><div style="flex:1 1 140px"><label for="fFour">Fournisseur / marque</label><input type="text" id="fFour" list="fourList" value="${esc(e?.four)}" autocomplete="off"><datalist id="fourList">${[...new Set(E.map(x=>x.four).filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>
     <div style="flex:1 1 120px"><label for="fLot">N° de lot <small>(facultatif)</small></label><input type="text" id="fLot" value="${esc(e?.lot)}"></div></div>
     <label for="fDlc">DLC ou DDM <small>(facultatif)</small></label><input type="date" id="fDlc" value="${esc(e?.dlc)}">`;
@@ -494,10 +522,13 @@ function openForm(k,e,mo){
     <label>Plats du jour</label><div id="plats"></div>
     <label for="fPlat">Ajouter un plat</label><input type="text" id="fPlat" placeholder="ex. Blanquette de veau">
     <label>Produits utilisés pour ce plat <small>(étiquettes des 10 derniers jours)</small></label>
-    <div class="chips" id="chips">${prods.length?prods.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="false">${esc(prodName(p))}${p.lot?' · '+esc(p.lot):''}</button>`).join(''):'<span style="color:var(--mut);font-size:14px">Photographiez d’abord vos étiquettes, elles apparaîtront ici.</span>'}</div>
+    <div class="chips" id="fcats"><button type="button" data-fcat="" aria-pressed="true">Tous</button>${[...new Set(prods.map(p=>p.k==='viande'?'Viandes':(p.cat||'')).filter(Boolean))].map(c=>`<button type="button" data-fcat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+    <div class="chips" id="chips">${prods.length?prods.map(p=>`<button type="button" data-p="${p.id}" data-c="${esc(p.k==='viande'?'Viandes':(p.cat||''))}" aria-pressed="false">${esc(prodName(p))}${p.lot?' · '+esc(p.lot):''}</button>`).join(''):'<span style="color:var(--mut);font-size:14px">Photographiez d’abord vos étiquettes, elles apparaîtront ici.</span>'}</div>
+    <label>Allergènes présents dans ce plat <small>(14 allergènes à déclaration obligatoire)</small></label>
+    <div class="chips" id="alls">${ALLERG.map(a=>`<button type="button" data-al="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sec small" id="addPlat">+ Ajouter ce plat</button></div>`;
   }
-  h+=formExtra(k,e);form.innerHTML=h+footer(!!e);
+  h+=formExtra(k,e);form.innerHTML=h+footer(!!e,k==='etiq'&&!e);
   drawPrev();if(k==='menu')drawPlats();
   if(k==='recep')drawAct(e);
   if(k==='temp'&&e)tempCheck(e.act);afterForm(k,e);
@@ -519,7 +550,7 @@ function tempCheck(keep){
   F.ok=!ko.length;
   drawAct(null,prevAct);
 }
-function drawPlats(){$('#plats').innerHTML=F.plats.length?F.plats.map((p,i)=>`<div class="plat"><b>${esc(p.nom)}</b><span>${p.ing.length?esc(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?prodName(x):'?'}).join(', ')):'Aucun produit relié'}${origLines(p)}</span> <button type="button" class="del" data-rmplat="${i}">Retirer</button></div>`).join(''):'<p style="color:var(--mut);font-size:14px;margin:0">Aucun plat pour l’instant.</p>'}
+function drawPlats(){$('#plats').innerHTML=F.plats.length?F.plats.map((p,i)=>`<div class="plat"><b>${esc(p.nom)}</b><span>${p.ing.length?esc(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?prodName(x):'?'}).join(', ')):'Aucun produit relié'}${origLines(p)}${(p.all||[]).length?'<br>Allergènes : '+esc(p.all.join(', ')):''}</span> <button type="button" class="del" data-rmplat="${i}">Retirer</button></div>`).join(''):'<p style="color:var(--mut);font-size:14px;margin:0">Aucun plat pour l’instant.</p>'}
 
 form.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
@@ -531,7 +562,7 @@ form.addEventListener('click',async ev=>{
   if(b.dataset.act){const t=$('#fAct');t.value=t.value?t.value+' ; '+b.dataset.act:b.dataset.act;return}
   if(b.dataset.mo){F.mo=b.dataset.mo;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(b.dataset.p){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);return}
-  if(b.id==='addPlat'){const n=$('#fPlat').value.trim();if(!n){$('#fPlat').focus();return}F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p)});$('#fPlat').value='';form.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed','false'));drawPlats();return}
+  if(b.id==='addPlat'){const n=$('#fPlat').value.trim();if(!n){$('#fPlat').focus();return}F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p),all:[...form.querySelectorAll('#alls [aria-pressed=true]')].map(x=>x.dataset.al)});$('#fPlat').value='';form.querySelectorAll('#chips button,#alls button').forEach(x=>x.setAttribute('aria-pressed','false'));drawPlats();return}
   if(b.dataset.rmplat!=null){F.plats.splice(+b.dataset.rmplat,1);drawPlats();return}
 });
 form.addEventListener('input',ev=>{if(ev.target.dataset.eq)tempCheck();extraInput(ev)});
@@ -552,12 +583,13 @@ form.addEventListener('submit',async ev=>{
   if(F.k==='recep'){if(!F.photos.length&&!$('#fFour').value.trim()){toast('Ajoutez la photo du bon ou le nom du fournisseur.');return}
     save.push({...base,id:F.id||uid(),k:'recep',four:$('#fFour').value.trim(),prod:$('#fProd').value.trim(),tp:num($('#fTp').value),ok:F.ok!==false,act:F.ok===false?act:'',photos:F.photos})}
   if(F.k==='etiq'){if(!F.photos.length&&!$('#fProd').value.trim()){toast('Ajoutez la photo de l’étiquette ou le nom du produit.');return}
-    save.push({...base,id:F.id||uid(),k:'etiq',prod:$('#fProd').value.trim(),four:$('#fFour').value.trim(),lot:$('#fLot').value.trim(),dlc:$('#fDlc').value,photos:F.photos})}
-  if(F.k==='menu'){const n=$('#fPlat').value.trim();if(n)F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p)});
+    save.push({...base,id:F.id||uid(),k:'etiq',cat:F.cat||'',prod:$('#fProd').value.trim(),four:$('#fFour').value.trim(),lot:$('#fLot').value.trim(),dlc:$('#fDlc').value,photos:F.photos})}
+  if(F.k==='menu'){const n=$('#fPlat').value.trim();if(n)F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p),all:[...form.querySelectorAll('#alls [aria-pressed=true]')].map(x=>x.dataset.al)});
     if(!F.photos.length&&!F.plats.length){toast('Ajoutez la photo du menu ou un plat.');return}
     save.push({...base,id:F.id||uid(),k:'menu',plats:F.plats,photos:F.photos})}
   if(extraSave(save,base,act)===false)return;
   for(const e of save){await DB.put(e);E=E.filter(x=>x.id!==e.id).concat(e)}
+  if(ev.submitter&&ev.submitter.id==='fSaveMore'&&F.k==='etiq'){render();openForm('etiq');toast('Étiquette enregistrée. À la suivante !');return}
   dlg.close();render();toast(save.some(x=>x.ok===false)?'Enregistré, avec l’action corrective.':'Enregistré dans le classeur du jour.');
 });
 let undoBuf=null;
@@ -605,10 +637,19 @@ function report(from,to){
     R.forEach(e=>{h+=`<p><b>Livraison ${cell(e.t)}</b> · ${cell(e.four)}${e.prod?' · '+cell(e.prod):''}${e.tp!=null?' · produit à '+cell(fmtT(e.tp)):''} · ${e.ok===false?'<span class="ko">Non conforme : '+cell(e.act)+'</span>':'acceptée'}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Bon de livraison">`).join('')}</div>`:''}`});
     T.forEach(e=>{h+=`<p><b>Produit entamé ${cell(e.t)}</b> · ${cell(e.prod)}${e.four?' · '+cell(e.four):''}${e.lot?' · lot '+cell(e.lot):''}${e.dlc?' · DLC '+cell(frShort(e.dlc)):''}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Étiquette">`).join('')}</div>`:''}`});
     V.forEach(e=>{h+=`<p><b>Viande ${cell(e.t)}</b> · ${cell(prodName(e))}${e.four?' · '+cell(e.four):''}${e.lot?' · lot '+cell(e.lot):''}${origTxt(e)?' · '+cell(origTxt(e)):''}${e.agr?' · '+cell(e.agr):''}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Étiquette viande">`).join('')}</div>`:''}`});
-    M.forEach(e=>{h+=`<p><b>Menu du jour</b></p>${(e.plats||[]).length?`<table><tr><th>Plat</th><th>Produits utilisés (lot)</th></tr>${e.plats.map(p=>`<tr><td>${cell(p.nom)}</td><td>${cell(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?prodName(x)+(x.lot?' ('+x.lot+')':''):'produit supprimé'}).join(', ')||'non renseigné')}</td></tr>`).join('')}</table>`:''}${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Menu">`).join('')}</div>`:''}`});
+    M.forEach(e=>{h+=`<p><b>Menu du jour</b></p>${(e.plats||[]).length?`<table><tr><th>Plat</th><th>Produits utilisés (lot)</th><th>Allergènes</th></tr>${e.plats.map(p=>`<tr><td>${cell(p.nom)}</td><td>${cell(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?prodName(x)+(x.lot?' ('+x.lot+')':''):'produit supprimé'}).join(', ')||'non renseigné')}</td><td>${cell((p.all||[]).join(', ')||'–')}</td></tr>`).join('')}</table>`:''}${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Menu">`).join('')}</div>`:''}`});
     h+='</div>'});
   if(!ds.length)h+='<p>Aucun enregistrement sur la période.</p>';
   h+=`<p style="margin-top:24px;font-size:13px;color:#555">Document établi à partir des enregistrements tenus par l'exploitant. Outil mis à disposition par l'UMIH 43.</p>`;
+  $('#report').innerHTML=h;document.body.classList.add('rep');window.scrollTo(0,0);
+}
+function menuSheet(e){
+  const c=v=>esc(v??'');
+  const h=`<div class="tools"><button class="btn" id="rPrint">Imprimer / PDF</button><button class="btn sec" id="rClose">Fermer</button></div>
+  <div class="msheet"><img src="logo-umih.png" alt="UMIH 43" style="height:34px;width:auto;margin:0 auto 6px"><h1>Menu du jour</h1>
+  <div class="dt">${c(S.nom||'')}${S.nom?' · ':''}${c(frDate(e.d))}</div>
+  ${(e.plats||[]).map(p=>`<div class="plat1"><b>${c(p.nom)}</b><div class="al">${(p.all||[]).length?'<b style="font-size:14px">Allergènes : '+c(p.all.join(', '))+'</b>':'Allergènes : aucun déclaré'}</div>${origLines(p)?'<div class="or">'+origLines(p).replace(/^<br>/,'')+'</div>':''}</div>`).join('')}
+  <div class="note">Vous avez une allergie ou une intolérance ? Signalez-la à notre équipe avant de commander : elle vous renseignera sur la composition de nos plats.</div></div>`;
   $('#report').innerHTML=h;document.body.classList.add('rep');window.scrollTo(0,0);
 }
 $('#report').addEventListener('click',ev=>{
@@ -670,6 +711,7 @@ document.addEventListener('click',async ev=>{
   if(ev.target.id==='gReset'){ACC=null;await DB.set('acces',null);view='jour';render();return}
   const mb=ev.target.closest('[data-mom]');if(mb){openForm('temp',null,mb.dataset.mom);return}
   const o=ev.target.closest('[data-open]');if(o){openForm(o.dataset.open);return}
+  const mn=ev.target.closest('[data-menu]');if(mn){const m=E.find(x=>x.id===mn.dataset.menu);if(m)menuSheet(m);return}
   const ed=ev.target.closest('[data-edit]');if(ed){const e=E.find(x=>x.id===ed.dataset.edit);if(e)openForm(e.k,e);return}
   const g=ev.target.closest('[data-goto]');if(g){day=g.dataset.goto;view='jour';render();window.scrollTo(0,0);return}
   if(ev.target.id==='clearDemo'){for(const e of E.filter(x=>x.demo))await DB.del(e.id);E=E.filter(x=>!x.demo);render();toast('Exemples effacés. À vous de jouer.')}
@@ -680,6 +722,8 @@ $('#q').addEventListener('input',search);
 /* ---------- viandes, nettoyage, hygiène, cuisine ---------- */
 const ESP={boeuf:{lab:'Bœuf',bov:1,or:1},veau:{lab:'Veau',bov:1,or:1},porc:{lab:'Porc',or:1},ovin:{lab:'Agneau / mouton',or:1},chevre:{lab:'Chèvre'},cheval:{lab:'Cheval'},gibier:{lab:'Gibier'},volaille:{lab:'Volaille',or:1},autre:{lab:'Autre viande'}};
 const VT={decoupe:{lab:'Morceaux, pièces',s:4},hache:{lab:'Viande hachée',s:2},prepa:{lab:'Préparation (saucisse, farce)',s:4},abats:{lab:'Abats',s:3},conge:{lab:'Congelé, surgelé',s:-18}};
+const CATS=['Viandes','Poissons','Produits laitiers','Fruits et légumes','Pâtisserie','Sauces','Épicerie','Autre'];
+const ALLERG=['Gluten','Crustacés','Œufs','Poissons','Arachides','Soja','Lait','Fruits à coque','Céleri','Moutarde','Sésame','Sulfites','Lupin','Mollusques'];
 const FREQ={jour:'Chaque jour',sem:'Chaque semaine',mois:'Chaque mois'};
 const SUB={refroid:'Refroidissement',remise:'Remise en température',decong:'Décongélation',friture:'Friture'};
 ACTS.viande=ACTS.recep;
@@ -792,6 +836,9 @@ function cuisCheck(keep){
 }
 function pressOnly(b){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
 function extraClick(b){
+  if(b.dataset.cat!=null){F.cat=F.cat===b.dataset.cat?'':b.dataset.cat;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===F.cat));return true}
+  if(b.dataset.fcat!=null){pressOnly(b);form.querySelectorAll('#chips button').forEach(x=>{x.style.display=(!b.dataset.fcat||x.dataset.c===b.dataset.fcat)?'':'none'});return true}
+  if(b.dataset.al!=null){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return true}
   if(b.dataset.esp){F.esp=b.dataset.esp;pressOnly(b);vianCheck();return true}
   if(b.dataset.vt){F.vt=b.dataset.vt;pressOnly(b);vianCheck();return true}
   if(b.dataset.tk){if(!b.disabled)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return true}
@@ -864,7 +911,7 @@ function reportExtra(L){
   h+=V.length?`<div class="scroll"><table><tr><th>Date</th><th>Viande</th><th>Fournisseur</th><th>Lot</th><th>Origine</th><th>Agrément</th><th>DLC</th><th>Statut</th></tr>${V.map(e=>{const q=ESP[e.esp]||{},o=origTxt(e);return`<tr><td>${c(frShort(e.d))} ${c(e.t)}</td><td>${c(prodName(e))}</td><td>${c(e.four)}</td><td>${c(e.lot)}</td><td class="${q.or&&!o?'ko':''}">${c(o||(q.or?'À compléter':'–'))}</td><td>${c(e.agr)}</td><td>${e.dlc?c(frShort(e.dlc)):''}</td><td class="${e.ok===false?'ko':''}">${e.ok===false?'Non conforme : '+c(e.act):'Acceptée'+(e.tp!=null?' ('+c(fmtT(e.tp))+')':'')}</td></tr>`}).join('')}</table></div>`:'<p>Aucune viande enregistrée sur la période.</p>';
   const N=L.filter(e=>e.k==='net');
   h+='<h2>Plan de nettoyage et désinfection</h2>';
-  h+=(S.net||[]).length?`<div class="scroll"><table><tr><th>Tâche</th><th>Fréquence</th><th>Produit</th><th>Concentration</th><th>Contact</th><th>Méthode</th><th>Réalisé sur la période</th></tr>${S.net.map(q=>{const dd=N.filter(e=>e.tk===q.id).map(e=>e.d).sort();return`<tr><td>${c(q.nom)}</td><td>${c(FREQ[q.freq])}</td><td>${c(q.produit)}</td><td>${c(q.conc)}</td><td>${c(q.tact)}</td><td>${c(q.meth)}</td><td>${dd.length+' fois'+(dd.length&&dd.length<=14?' : '+dd.map(d=>c(frShort(d))).join(', '):'')}</td></tr>`}).join('')}</table></div>`:'<p>Aucun plan défini.</p>';
+  h+=(S.net||[]).length?`<div class="scroll"><table><tr><th style="width:24%">Tâche</th><th style="width:11%">Fréq.</th><th style="width:14%">Produit</th><th style="width:12%">Dosage</th><th style="width:10%">Contact</th><th>Méthode</th><th style="width:13%">Réalisé</th></tr>${S.net.map(q=>{const dd=N.filter(e=>e.tk===q.id).map(e=>e.d).sort();return`<tr><td>${c(q.nom)}</td><td>${c(FREQ[q.freq])}</td><td>${c(q.produit)}</td><td>${c(q.conc)}</td><td>${c(q.tact)}</td><td>${c(q.meth)}</td><td>${dd.length+' fois'+(dd.length&&dd.length<=14?' : '+dd.map(d=>c(frShort(d))).join(', '):'')}</td></tr>`}).join('')}</table></div>`:'<p>Aucun plan défini.</p>';
   const H=L.filter(e=>e.k==='hyg');
   h+='<h2>Contrôles d’hygiène (personnel, locaux)</h2>';
   h+=H.length?`<div class="scroll"><table><tr><th>Date</th><th>Points conformes</th><th>Non-conformités et actions</th></tr>${H.map(e=>{const bad=(e.items||[]).filter(i=>!i.ok);return`<tr><td>${c(frShort(e.d))} ${c(e.t)}</td><td>${(e.items||[]).length-bad.length}/${(e.items||[]).length}${e.by?' · '+c(e.by):''}</td><td class="${bad.length&&!e.act?'ko':''}">${bad.length?c(bad.map(i=>i.nom).join(' ; '))+' → '+c(e.act||'Non renseignée'):'–'}</td></tr>`}).join('')}</table></div>`:'<p>Aucun contrôle enregistré sur la période.</p>';
