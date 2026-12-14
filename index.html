@@ -4,31 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon registre hygiène</title>
-<meta name="claude:search" content="Registre d'hygiène simplifié pour petit restaurant, food truck ou traiteur sans salarié. On note les températures des frigos, on photographie bons de livraison, étiquettes et menu du jour, et l'outil range tout dans un classeur journalier imprimable pour un contrôle sanitaire, avec des rappels quotidiens de relevé. Ressemble à un carnet HACCP ou un cahier de traçabilité sur téléphone.">
+<meta name="claude:search" content="Registre d'hygiène simplifié pour petit restaurant, food truck ou traiteur sans salarié. On note les températures des frigos, on photographie bons de livraison, étiquettes, viandes (origine, lot) et menu du jour, on suit le nettoyage, les contrôles d'hygiène, le refroidissement et la friture, et l'outil range tout dans un classeur journalier imprimable pour un contrôle sanitaire, avec des rappels quotidiens de relevé. Ressemble à un carnet HACCP ou un cahier de traçabilité sur téléphone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#05066f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Registre">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6f7,#0f1416);--card:light-dark(#ffffff,#172024);--ink:light-dark(#121a1d,#e8eef0);--mut:light-dark(#5a676c,#97a6ab);
---line:light-dark(#dfe5e7,#29353a);--pri:light-dark(#0b5d63,#5cc3c9);--pri2:light-dark(#e3f1f1,#123236);--onpri:light-dark(#fff,#061416);
---ok:light-dark(#1f7a45,#63d08f);--oks:light-dark(#e3f4ea,#12301f);--bad:light-dark(#c4271c,#ff8076);--bads:light-dark(#fde6e3,#3a1714);--warn:light-dark(#9a5b00,#f2b35a);--warns:light-dark(#fcf0d9,#36280e)}
+--bg:light-dark(#f5f6fa,#0d0e1f);--card:light-dark(#ffffff,#16172d);--ink:light-dark(#121a1d,#e8eef0);--mut:light-dark(#5a676c,#97a6ab);
+--line:light-dark(#dde0ee,#2a2c4d);--pri:light-dark(#05066f,#9aa6ff);--pri2:light-dark(#e8e9f7,#16183f);--onpri:light-dark(#fff,#070824);
+--ok:light-dark(#05066f,#9aa6ff);--oks:light-dark(#e8e9f7,#16183f);--bad:light-dark(#d62a0d,#ff8a75);--bads:light-dark(#fde6e3,#3a1714);--warn:light-dark(#9a5b00,#f2b35a);--warns:light-dark(#fcf0d9,#36280e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 img{max-width:100%;display:block}
 header{background:var(--pri);color:var(--onpri);padding:18px max(16px,4vw) 22px}
 header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:900px;margin:auto}
+header .logo{height:30px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;flex:none}
 header h1{font-size:clamp(26px,5vw,36px)}
 header p{margin:2px 0 0;opacity:.85;font-size:14px}
 .datebar{display:flex;align-items:center;gap:8px;max-width:900px;margin:14px auto 0}
@@ -36,7 +37,7 @@ header p{margin:2px 0 0;opacity:.85;font-size:14px}
 .datebar input{flex:1;height:44px;border-radius:10px;border:0;padding:0 12px;background:rgba(255,255,255,.95);color:#121a1d}
 main{max-width:900px;margin:auto;padding:16px max(16px,4vw)}
 .status{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:-34px 0 16px;position:relative}
-.status b{font-size:clamp(28px,6vw,40px);font-family:"Inter Tight",sans-serif;line-height:1}
+.status b{font-size:clamp(28px,6vw,40px);font-family:Poppins,sans-serif;line-height:1}
 .status .lab{color:var(--mut);font-size:14px}
 .status .sep{width:1px;align-self:stretch;background:var(--line)}
 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -112,7 +113,7 @@ dialog::backdrop{background:rgba(8,14,16,.55)}
 .equip{display:grid;grid-template-columns:minmax(0,1fr) 120px 90px 44px;gap:8px;align-items:center;margin-top:8px}
 .equip button{height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--bad)}
 #report{display:none;background:#fff;color:#111;padding:24px max(16px,4vw)}
-#report h1{font-size:28px}#report h2{font-size:19px;margin:22px 0 8px;border-bottom:2px solid #0b5d63;padding-bottom:4px}
+#report h1{font-size:28px}#report h2{font-size:19px;margin:22px 0 8px;border-bottom:2px solid #05066f;padding-bottom:4px}
 #report h3{font-size:16px;margin:14px 0 6px}
 #report table{border-collapse:collapse;width:100%;font-size:14px}
 #report th,#report td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
@@ -140,12 +141,30 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
 .lock b{color:var(--warn)}
 .act[aria-disabled=true]{opacity:.45}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:20;max-width:90vw;display:none}
+.tag.wa{background:var(--warns);color:var(--warn)}
+.ncard{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.ncard .equip{margin-top:0}
+.nrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.nrow>*{flex:1 1 120px}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg2 button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.seg2 button[aria-pressed=true].y{background:var(--oks);color:var(--ok);border-color:var(--ok)}
+.seg2 button[aria-pressed=true].n{background:var(--bads);color:var(--bad);border-color:var(--bad)}
+.tk{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;min-height:56px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;margin-top:8px}
+.tk small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.tk .bx{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:transparent}
+.tk[aria-pressed=true]{background:var(--oks);border-color:var(--ok)}
+.tk[aria-pressed=true] .bx{background:var(--ok);border-color:var(--ok);color:#fff}
+.tk:disabled{opacity:.55}
+.ck span{font-size:15px}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <div><h1>Mon registre hygiène</h1><p id="estab">Mon établissement</p></div>
+    <img src="logo-umih.png" alt="UMIH 43" class="logo">
   </div>
   <div class="datebar">
     <button id="prev" aria-label="Jour précédent">‹</button>
@@ -168,7 +187,7 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
   <h2 style="margin-top:6px">Le classeur</h2>
   <div class="card">
     <h3 style="font-size:19px">Rapport pour un contrôle</h3>
-    <p class="hint" style="color:var(--mut);margin:4px 0 0">Tous les relevés, bons de livraison, étiquettes et menus de la période, avec les photos.</p>
+    <p class="hint" style="color:var(--mut);margin:4px 0 0">Relevés, livraisons, étiquettes, viandes, menus, nettoyage et contrôles de la période, avec les photos.</p>
     <div class="row" style="margin-top:6px">
       <div style="flex:1 1 140px"><label for="rFrom">Du</label><input type="date" id="rFrom"></div>
       <div style="flex:1 1 140px"><label for="rTo">Au</label><input type="date" id="rTo"></div>
@@ -203,6 +222,25 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
       <button class="btn sec small" data-add="chaud">+ Maintien au chaud</button>
     </div>
   </div>
+  <div class="card" id="cNet">
+    <h3 style="font-size:19px">Mon plan de nettoyage et désinfection</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Pour chaque tâche : fréquence, produit, concentration et temps de contact. Complétez avec les indications de l'étiquette de vos produits.</p>
+    <div id="netPlan"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec small" id="addNet">+ Ajouter une tâche</button></div>
+  </div>
+  <div class="card" id="cChk">
+    <h3 style="font-size:19px">Mes contrôles d'hygiène</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Les points que vous vérifiez chaque jour : personnel, locaux, rangement.</p>
+    <div id="chkList"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec small" id="addChk">+ Ajouter un point</button></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px">Formation à l'hygiène alimentaire</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">En restauration commerciale, une personne de l'établissement au moins doit être formée (14 heures). Ces informations figurent sur votre rapport.</p>
+    <label for="sFNom">Personne formée</label><input type="text" id="sFNom">
+    <label for="sFDate">Date de la formation ou du diplôme</label><input type="date" id="sFDate">
+    <label for="sFOrg">Organisme ou diplôme <small>(facultatif)</small></label><input type="text" id="sFOrg">
+  </div>
   <div class="card" id="cAdh">
     <h3 style="font-size:19px">Mon adhésion UMIH 43</h3>
     <div id="adhInfo" style="margin-top:6px"></div>
@@ -221,7 +259,7 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
   </div>
   <div class="card">
     <h3 style="font-size:19px">Sauvegarde</h3>
-    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Vos données restent sur ce téléphone. Faites une sauvegarde chaque mois et gardez-la (mail, clé, Drive). Les documents de traçabilité se gardent en général 5 ans, et au moins jusqu'à la date limite du produit plus 6 mois pour les produits périssables.</p>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Vos données restent uniquement sur cet appareil : si vous changez de téléphone ou videz le navigateur, elles sont perdues. Pensez à enregistrer vos données sur un cloud (Drive, iCloud, OneDrive) ou par mail : faites une sauvegarde régulièrement, par exemple chaque mois. Gardez vos documents de traçabilité de façon à pouvoir les présenter à tout moment lors d'un contrôle.</p>
     <div class="row" style="margin-top:12px">
       <button class="btn sec" id="exp">Télécharger la sauvegarde</button>
       <label class="btn ghost" style="display:inline-flex;align-items:center;margin:0;font-weight:600">Restaurer<input type="file" id="imp" accept="application/json,.json" hidden></label>
@@ -230,10 +268,17 @@ input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-
   </div>
   <div class="card">
     <h3 style="font-size:19px">Ce que l'on vous demandera au contrôle</h3>
-    <div class="law"><q>L'exploitant conserve les étiquettes de toutes ses matières premières, sous quelque forme que ce soit (découpées, scannées, prises en photo etc.) avec la date à laquelle elles ont été entamées. Il enregistre par ailleurs ce qu'il produit chaque jour, et dispose de fiches recette ou sait décrire ses recettes.</q><cite>Vade-mecum d'inspection général SSA, V.7 sept. 2026, ligne D1L03 (DGAL, ministère de l'Agriculture)</cite></div>
-    <div class="law">Petites structures : si vous êtes éligible aux mesures de flexibilité, les procédures peuvent être orales et la surveillance peut se limiter à l'enregistrement des <strong>non-conformités et des mesures correctives</strong>. Noter un relevé conforme reste votre meilleure preuve.<cite>Vade-mecum Remise directe V.3 sept. 2026 ; instruction technique DGAL/SDSSA/2024-528</cite></div>
-    <div class="law">Accepter une livraison sans bon de livraison ni autre document d'accompagnement peut valoir la note C. Un écart de température de +2 à +3 °C au-dessus du seuil vaut la note C, au-delà de +3 °C la note D.<cite>Vade-mecum Remise directe V.3, lignes D1L01 et C401L01</cite></div>
-    <div class="law">Les plats cuisinés maintenus au chaud doivent rester à +63 °C ou plus.<cite>Vade-mecum Remise directe V.3, ligne C401L02</cite></div>
+    <div class="law"><strong>Traçabilité à l'inspection.</strong> L'inspecteur peut vous demander de présenter les étiquettes de vos matières premières (une photo suffit), la date d'ouverture des produits entamés, ce que vous produisez chaque jour et vos recettes.<cite>Vade-mecum d'inspection DGAL, ministère de l'Agriculture (consultez la version en vigueur sur agriculture.gouv.fr)</cite></div>
+    <div class="law">Petites structures : si vous êtes éligible aux mesures de flexibilité, les procédures peuvent être orales et la surveillance peut se limiter à l'enregistrement des <strong>non-conformités et des mesures correctives</strong>. Noter un relevé conforme reste votre meilleure preuve.<cite>Vade-mecum d'inspection DGAL, remise directe (version en vigueur sur agriculture.gouv.fr)</cite></div>
+    <div class="law">Accepter une livraison sans bon de livraison ni autre document d'accompagnement peut valoir la note C. Un écart de température de +2 à +3 °C au-dessus du seuil vaut la note C, au-delà de +3 °C la note D.<cite>Vade-mecum d'inspection DGAL, remise directe (version en vigueur sur agriculture.gouv.fr)</cite></div>
+    <div class="law">Les plats cuisinés maintenus au chaud doivent rester à +63 °C ou plus.<cite>Arrêté du 21 décembre 2009</cite></div>
+    <div class="law"><strong>Origine des viandes.</strong> Dans les restaurants (sur place, à emporter, en livraison), l'origine des viandes bovine, porcine, ovine et de volaille doit être indiquée de façon lisible et visible : « Origine : (pays) » si naissance, élevage et abattage ont eu lieu dans le même pays ; sinon « Né et élevé : (pays) et abattu : (pays) » pour le bœuf, « Élevé : (pays) et abattu : (pays) » pour le porc, le mouton et la volaille.<cite>Décret n° 2002-1465 modifié par le décret n° 2025-141 du 13 février 2025 ; service-public.fr</cite></div>
+    <div class="law"><strong>Traçabilité.</strong> Elle doit être établie à toutes les étapes : vous devez pouvoir identifier vos fournisseurs et retrouver rapidement l'origine d'un produit (fournisseur, date de livraison, n° de lot).<cite>Règlement (CE) n° 178/2002, article 18</cite></div>
+    <div class="law"><strong>Températures des viandes.</strong> Viande hachée ≤ +2 °C ; préparations de viande ≤ +4 °C ; abats ≤ +3 °C ; viandes d'ongulés découpées ≤ +4 °C ; viande hachée et préparations congelées ≤ −18 °C.<cite>Arrêté du 21 décembre 2009 ; règlement (CE) n° 853/2004 ; tableau DGAL des températures de conservation</cite></div>
+    <div class="law"><strong>Refroidissement et remise en température.</strong> La température à cœur d'une préparation ne doit pas rester entre +63 °C et +10 °C plus de 2 heures. Pour la remise en température, le guide DGAL vise le passage de +10 °C à +63 °C en moins d'une heure.<cite>Arrêté du 21 décembre 2009 ; guide DGAL du plan de maîtrise sanitaire des petits établissements de restauration collective (2021), repère utile en restauration commerciale</cite></div>
+    <div class="law"><strong>Huiles de friture.</strong> Une huile contenant plus de 25 % de composés polaires est impropre à la consommation. Contrôlez-la chaque jour ou avant chaque utilisation ; la DREETS conseille de ne pas dépasser 180 °C.<cite>Décret n° 2008-184 du 26 février 2008, article 8 ; DREETS Occitanie, fiche huile de friture</cite></div>
+    <div class="law"><strong>Plan de nettoyage et désinfection.</strong> Pour les petites structures, les lignes directrices de flexibilité de la DGAL mentionnent un plan décrivant a minima les méthodes (produit, temps de contact, action mécanique, concentration, température) et les fréquences des surfaces non nettoyées chaque jour.<cite>Instruction technique DGAL/SDSSA/2018-924 (restauration commerciale)</cite></div>
+    <div class="law"><strong>Formation à l'hygiène.</strong> En restauration commerciale, au moins une personne de l'établissement doit avoir suivi la formation spécifique de 14 heures, ou justifier d'un diplôme reconnu ou de 3 ans d'expérience comme exploitant d'une entreprise alimentaire.<cite>Code rural, article L. 233-4 ; décret n° 2011-731 du 24 juin 2011</cite></div>
     <p style="font-size:14px;color:var(--mut);margin:12px 0 0">Cet outil vous aide à tenir vos enregistrements. Il ne remplace pas votre plan de maîtrise sanitaire ni le guide de bonnes pratiques d'hygiène (GBPH) de la restauration.</p>
   </div>
   <div class="card">
@@ -331,8 +376,11 @@ function adhHTML(){
   <div class="row" style="margin-top:10px"><button class="btn sec small" id="gRetry2">Vérifier maintenant</button><button class="btn ghost small" id="gReset">Changer de SIRET</button></div>`;
 }
 const MOMS=[{id:'m1',nom:'Début de service',h:'10:30'},{id:'m2',nom:'Fin de service',h:'22:30'}];
-const DEFAULT={nom:'',adr:'',siret:'',moments:MOMS,equip:[{id:'f1',nom:'Frigo',type:'froid',seuil:4},{id:'c1',nom:'Congélateur',type:'congel',seuil:-18}]};
+const NET0=()=>[['Plans de travail, planches et ustensiles','jour','Nettoyer au détergent, rincer, puis désinfecter en respectant le temps de contact du produit.'],['Couteaux, hachoir, trancheuse et robots','jour','Démonter, nettoyer, rincer, désinfecter, laisser sécher.'],['Sols de la cuisine et de la plonge','jour',''],['Éviers, lave-mains et robinetterie','jour',''],['Poignées, interrupteurs et points de contact','jour',''],['Poubelles (vidage et nettoyage)','jour',''],['Friteuse (filtrage ou vidange, nettoyage)','sem',''],['Intérieur des frigos et congélateurs','sem',''],['Plaques, four et hotte (filtres)','sem',''],['Murs, portes et siphons de sol','sem',''],['Congélateur : dégivrage et nettoyage approfondi','mois',''],['Réserves et rayonnages du stockage sec','mois','']].map((t,i)=>({id:'n'+(i+1),nom:t[0],freq:t[1],produit:'',conc:'',tact:'',meth:t[2]}));
+const CHK0=()=>['Tenue propre, cheveux couverts ou attachés','Mains lavées (savon, essuie-mains à usage unique)','Aucune personne malade en cuisine (troubles digestifs, plaies infectées)','Plaies et coupures protégées (pansement et gant)','Lave-mains accessible, avec savon et essuie-mains','Poubelles vidées, fermées et propres','Aucune trace de nuisibles (insectes, rongeurs)','Produits d’entretien rangés à l’écart des aliments','Cru et cuit séparés, produits couverts et étiquetés','Produits entamés datés, stockés à la bonne température'].map((t,i)=>({id:'c'+(i+1),nom:t}));
+const DEFAULT={nom:'',adr:'',siret:'',moments:MOMS,net:NET0(),chk:CHK0(),form:{nom:'',date:'',orga:''},equip:[{id:'f1',nom:'Frigo',type:'froid',seuil:4},{id:'c1',nom:'Congélateur',type:'congel',seuil:-18}]};
 let S=null,E=[],day=today(),view='jour';
+function ensureS(){if(!S.net)S.net=NET0();if(!S.chk)S.chk=CHK0();if(!S.form)S.form={nom:'',date:'',orga:''}}
 
 const TYPES={froid:{lab:'Froid',sens:'max'},congel:{lab:'Congélation',sens:'max'},chaud:{lab:'Maintien au chaud',sens:'min'}};
 const seuilTxt=q=>TYPES[q.type].sens==='max'?'≤ '+fmtT(q.seuil):'≥ '+fmtT(q.seuil);
@@ -346,7 +394,11 @@ const IC={
 temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>',
 recep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
 etiq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
-menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'};
+menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+viande:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c0-4 3.500-7 8-7s8 2.500 8 6-3 8-8 8-8-3-8-7z"/><circle cx="12" cy="12" r="2.500"/></svg>',
+net:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/></svg>',
+hyg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>',
+cuis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 10h18M9 6c0-1.500 1-1.500 1-3M14 6c0-1.500 1-1.500 1-3"/></svg>'};
 
 /* ---------- vue du jour ---------- */
 const mins=h=>{const[a,b]=String(h||'0:0').split(':').map(Number);return a*60+(b||0)};
@@ -358,7 +410,7 @@ function dueList(d){
   return (S.moments||[]).filter(m=>d<today()||mins(m.h)<=nowM()).map(m=>({m,left:S.equip.filter(q=>!T.some(e=>e.eq===q.id&&(e.mo?e.mo===m.id:momOf(e.t)?.id===m.id)))})).filter(x=>x.left.length);
 }
 function dayEntries(d){return E.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t))}
-function isKO(e){return (e.k==='temp'&&e.ok===false)||(e.k==='recep'&&e.ok===false)}
+function isKO(e){return e.ok===false&&['temp','recep','viande','hyg','cuis'].includes(e.k)}
 function renderJour(){
   $('#day').value=day;
   const L=dayEntries(day);
@@ -369,12 +421,16 @@ function renderJour(){
   $('#rappel').innerHTML=due.length?due.map(x=>`<div class="rappel"><span><b>Rappel · ${esc(x.m.nom)} (${esc(x.m.h)})</b><br>${x.left.length} appareil${x.left.length>1?'s':''} à relever : ${esc(x.left.map(q=>q.nom).join(', '))}</span><button class="btn small" data-mom="${esc(x.m.id)}">Relever maintenant</button></div>`).join(''):'';
   $('#status').innerHTML=`<div><b>${L.length}</b><div class="lab">enregistrement${L.length>1?'s':''}<br>${day===today()?"aujourd'hui":frShort(day)}</div></div><div class="sep"></div>
   <div><b style="color:${ko.length?'var(--bad)':'var(--ok)'}">${ko.length}</b><div class="lab">non-conformité${ko.length>1?'s':''}<br>${koOpen.length?koOpen.length+' sans action notée':'traitée'+(ko.length>1?'s':'')}</div></div>`;
-  const cnt=k=>L.filter(e=>e.k===k).length;
+  const cnt=k=>L.filter(e=>e.k===k).length;const nd=netDue(day);
   const A=[
     {k:'temp',t:'Températures',s:'Frigo, congélateur, maintien au chaud',n:left?left+' relevé'+(left>1?'s':'')+' en retard':(next?'Prochain : '+next.nom.toLowerCase()+' à '+next.h:'Tout est relevé'),todo:left>0},
     {k:'recep',t:'Livraison',s:'Photo du bon ou de la facture',n:cnt('recep')?cnt('recep')+' notée'+(cnt('recep')>1?'s':''):'Aucune pour l’instant'},
     {k:'etiq',t:'Étiquettes',s:'Photo des produits entamés',n:cnt('etiq')?cnt('etiq')+' produit'+(cnt('etiq')>1?'s':''):'Aucune pour l’instant'},
-    {k:'menu',t:'Menu du jour',s:'Photo + produits utilisés',n:cnt('menu')?'Menu enregistré':'Pas encore de menu',todo:!cnt('menu')&&day===today()}];
+    {k:'menu',t:'Menu du jour',s:'Photo + produits utilisés',n:cnt('menu')?'Menu enregistré':'Pas encore de menu',todo:!cnt('menu')&&day===today()},
+    {k:'viande',t:'Viandes',s:'Bœuf, porc, agneau : origine et lot',n:cnt('viande')?cnt('viande')+' reçue'+(cnt('viande')>1?'s':''):'Aucune pour l’instant'},
+    {k:'net',t:'Nettoyage',s:'Plan de nettoyage et désinfection',n:nd.length?nd.length+' tâche'+(nd.length>1?'s':'')+' à faire':((S.net||[]).length?'Tout est fait':'Plan à créer'),todo:nd.length>0&&day===today()},
+    {k:'hyg',t:'Hygiène',s:'Contrôles du jour : personnel, locaux',n:cnt('hyg')?'Contrôle fait':'Pas encore fait',todo:!cnt('hyg')&&day===today()},
+    {k:'cuis',t:'Cuisine',s:'Refroidissement, friture, décongélation',n:cnt('cuis')?cnt('cuis')+' relevé'+(cnt('cuis')>1?'s':''):'Aucun pour l’instant'}];
   $('#gate').innerHTML=gateHTML();const W=accessState().write;if(!W)$('#rappel').innerHTML='';
   $('#actions').innerHTML=A.map(a=>`<button class="act${a.todo&&W?' todo':''}" aria-disabled="${!W}" data-open="${a.k}">${IC[a.k]}<strong>${a.t}</strong><span>${a.s}</span><span class="n">${a.n}</span></button>`).join('');
   $('#feed').innerHTML=L.length?L.map(itemHTML).join(''):`<div class="empty">Rien d'enregistré le ${frDate(day)}.<br>Commencez par vos températures.</div>`;
@@ -388,6 +444,7 @@ function itemHTML(e){
   if(e.k==='recep'){t='Livraison · '+(e.four||'Fournisseur');s=[e.prod,e.tp!=null?'produit à '+fmtT(e.tp):'',e.ok===false?'Action : '+(e.act||'à noter'):''].filter(Boolean).join(' · ');tag=e.ok===false?'<span class="tag ko">Non conforme</span>':'<span class="tag ok">Acceptée</span>'}
   if(e.k==='etiq'){t='Étiquette · '+(e.prod||'Produit');s=[e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):''].filter(Boolean).join(' · ')||'Entamé ce jour';tag='<span class="tag info">Entamé</span>'}
   if(e.k==='menu'){t='Menu du jour';s=(e.plats||[]).map(p=>p.nom).join(' · ')||'Photo du menu';tag='<span class="tag info">'+(e.plats||[]).length+' plat'+((e.plats||[]).length>1?'s':'')+'</span>'}
+  const X=extraItem(e);if(X){t=X.t;s=X.s;tag=X.tag}
   return `<div class="item"><div class="h">${esc(e.t)}</div><div><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div>${ph.length?`<div class="thumbs">${ph.map(p=>`<img src="${p}" alt="Photo jointe">`).join('')}</div>`:''}<button class="del" data-edit="${esc(e.id)}">Modifier</button></div><div>${tag}</div></div>`;
 }
 
@@ -402,7 +459,7 @@ const ACTS={temp:['Produits déplacés dans un autre frigo','Thermostat réglé,
 
 function openForm(k,e,mo){
   if(!accessState().write){toast(ACC&&ACC.siret?'Saisie bloquée : '+(WHY[accessState().why]||''):'Activez d’abord votre registre avec votre SIRET.');return}
-  F={mo:mo||(e&&e.mo)||(momOf(hm())||{}).id,k,id:e?e.id:null,photos:e?(e.photos||[]).slice():[],ok:e?e.ok:true,plats:e&&e.plats?JSON.parse(JSON.stringify(e.plats)):[],sel:[]};
+  F={mo:mo||(e&&e.mo)||(momOf(hm())||{}).id,k,id:e?e.id:null,photos:e?(e.photos||[]).slice():[],ok:e?e.ok:true,plats:e&&e.plats?JSON.parse(JSON.stringify(e.plats)):[],sel:[]};initF(k,e);
   let h='';
   if(k==='temp'){
     const L=dayEntries(day).filter(x=>x.k==='temp');
@@ -430,20 +487,20 @@ function openForm(k,e,mo){
   }
   if(k==='menu'){
     const from=addDays(day,-10);
-    const prods=E.filter(x=>x.k==='etiq'&&x.d>=from&&x.d<=day).sort((a,b)=>b.d.localeCompare(a.d));
+    const prods=E.filter(x=>(x.k==='etiq'||x.k==='viande')&&x.d>=from&&x.d<=day).sort((a,b)=>b.d.localeCompare(a.d));
     F.prods=prods;
     h=`<h3>Menu du jour</h3><p class="hint">Photographiez l'ardoise, puis indiquez pour chaque plat les produits entamés utilisés. C'est votre traçabilité interne.</p>
     ${photoBlock('Ardoise ou carte du jour')}
     <label>Plats du jour</label><div id="plats"></div>
     <label for="fPlat">Ajouter un plat</label><input type="text" id="fPlat" placeholder="ex. Blanquette de veau">
     <label>Produits utilisés pour ce plat <small>(étiquettes des 10 derniers jours)</small></label>
-    <div class="chips" id="chips">${prods.length?prods.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="false">${esc(p.prod||'Produit')}${p.lot?' · '+esc(p.lot):''}</button>`).join(''):'<span style="color:var(--mut);font-size:14px">Photographiez d’abord vos étiquettes, elles apparaîtront ici.</span>'}</div>
+    <div class="chips" id="chips">${prods.length?prods.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="false">${esc(prodName(p))}${p.lot?' · '+esc(p.lot):''}</button>`).join(''):'<span style="color:var(--mut);font-size:14px">Photographiez d’abord vos étiquettes, elles apparaîtront ici.</span>'}</div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn sec small" id="addPlat">+ Ajouter ce plat</button></div>`;
   }
-  form.innerHTML=h+footer(!!e);
+  h+=formExtra(k,e);form.innerHTML=h+footer(!!e);
   drawPrev();if(k==='menu')drawPlats();
   if(k==='recep')drawAct(e);
-  if(k==='temp'&&e)tempCheck(e.act);
+  if(k==='temp'&&e)tempCheck(e.act);afterForm(k,e);
   try{dlg.showModal()}catch(x){dlg.setAttribute('open','')}
 }
 function drawAct(e,val){
@@ -462,10 +519,11 @@ function tempCheck(keep){
   F.ok=!ko.length;
   drawAct(null,prevAct);
 }
-function drawPlats(){$('#plats').innerHTML=F.plats.length?F.plats.map((p,i)=>`<div class="plat"><b>${esc(p.nom)}</b><span>${p.ing.length?esc(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?x.prod:'?'}).join(', ')):'Aucun produit relié'}</span> <button type="button" class="del" data-rmplat="${i}">Retirer</button></div>`).join(''):'<p style="color:var(--mut);font-size:14px;margin:0">Aucun plat pour l’instant.</p>'}
+function drawPlats(){$('#plats').innerHTML=F.plats.length?F.plats.map((p,i)=>`<div class="plat"><b>${esc(p.nom)}</b><span>${p.ing.length?esc(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?prodName(x):'?'}).join(', ')):'Aucun produit relié'}${origLines(p)}</span> <button type="button" class="del" data-rmplat="${i}">Retirer</button></div>`).join(''):'<p style="color:var(--mut);font-size:14px;margin:0">Aucun plat pour l’instant.</p>'}
 
 form.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
+  if(extraClick(b))return;
   if(b.id==='fCancel'){dlg.close();return}
   if(b.id==='fDel'){if(F.id){const old=E.find(x=>x.id===F.id);await DB.del(F.id);E=E.filter(x=>x.id!==F.id);dlg.close();render();undoToast(old)}return}
   if(b.dataset.rmph!=null){F.photos.splice(+b.dataset.rmph,1);drawPrev();return}
@@ -476,7 +534,7 @@ form.addEventListener('click',async ev=>{
   if(b.id==='addPlat'){const n=$('#fPlat').value.trim();if(!n){$('#fPlat').focus();return}F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p)});$('#fPlat').value='';form.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed','false'));drawPlats();return}
   if(b.dataset.rmplat!=null){F.plats.splice(+b.dataset.rmplat,1);drawPlats();return}
 });
-form.addEventListener('input',ev=>{if(ev.target.dataset.eq)tempCheck()});
+form.addEventListener('input',ev=>{if(ev.target.dataset.eq)tempCheck();extraInput(ev)});
 form.addEventListener('change',async ev=>{
   if(ev.target.id==='fPh'){const files=[...ev.target.files];for(const f of files){const s=await shrink(f);if(s)F.photos.push(s)}ev.target.value='';drawPrev()}
 });
@@ -498,6 +556,7 @@ form.addEventListener('submit',async ev=>{
   if(F.k==='menu'){const n=$('#fPlat').value.trim();if(n)F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p)});
     if(!F.photos.length&&!F.plats.length){toast('Ajoutez la photo du menu ou un plat.');return}
     save.push({...base,id:F.id||uid(),k:'menu',plats:F.plats,photos:F.photos})}
+  if(extraSave(save,base,act)===false)return;
   for(const e of save){await DB.put(e);E=E.filter(x=>x.id!==e.id).concat(e)}
   dlg.close();render();toast(save.some(x=>x.ok===false)?'Enregistré, avec l’action corrective.':'Enregistré dans le classeur du jour.');
 });
@@ -509,16 +568,16 @@ $('#toast').addEventListener('click',async ev=>{if(ev.target.id==='undo'&&undoBu
 function renderClasseur(){
   if(!$('#rFrom').value){$('#rFrom').value=addDays(today(),-6);$('#rTo').value=today()}
   const ds=[...new Set(E.map(e=>e.d))].sort().reverse();
-  $('#days').innerHTML=ds.length?ds.map(d=>{const L=dayEntries(d),ko=L.filter(isKO).length;return`<button class="day" data-goto="${d}"><div><b>${esc(frDate(d))}</b><span>${['temp','recep','etiq','menu'].map(k=>{const n=L.filter(e=>e.k===k).length;return n?n+' '+{temp:'relevé',recep:'livraison',etiq:'étiquette',menu:'menu'}[k]+(n>1&&k!=='menu'?'s':''):''}).filter(Boolean).join(' · ')}</span></div>${ko?`<span class="tag ko">${ko} non conforme${ko>1?'s':''}</span>`:'<span class="tag ok">Conforme</span>'}</button>`}).join(''):'<div class="empty">Le classeur est vide pour l’instant.</div>';
+  $('#days').innerHTML=ds.length?ds.map(d=>{const L=dayEntries(d),ko=L.filter(isKO).length;return`<button class="day" data-goto="${d}"><div><b>${esc(frDate(d))}</b><span>${['temp','recep','etiq','viande','menu','net','hyg','cuis'].map(k=>{const n=L.filter(e=>e.k===k).length;return n?n+' '+{temp:'relevé',recep:'livraison',etiq:'étiquette',viande:'viande',menu:'menu',net:'nettoyage',hyg:'contrôle',cuis:'cuisine'}[k]+(n>1&&k!=='menu'?'s':''):''}).filter(Boolean).join(' · ')}</span></div>${ko?`<span class="tag ko">${ko} non conforme${ko>1?'s':''}</span>`:'<span class="tag ok">Conforme</span>'}</button>`}).join(''):'<div class="empty">Le classeur est vide pour l’instant.</div>';
   search();
 }
 function search(){
   const q=$('#q').value.trim().toLowerCase();const out=$('#qres');
   if(q.length<2){out.innerHTML='';return}
-  const hit=E.filter(e=>(e.k==='etiq'||e.k==='recep')&&[e.prod,e.four,e.lot].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.d.localeCompare(a.d));
+  const hit=E.filter(e=>(e.k==='etiq'||e.k==='recep'||e.k==='viande')&&[e.prod,e.four,e.lot,e.agr,e.k==='viande'?(ESP[e.esp]||{}).lab:''].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.d.localeCompare(a.d));
   if(!hit.length){out.innerHTML='<div class="empty">Aucun produit trouvé.</div>';return}
   out.innerHTML=hit.map(e=>{const used=E.filter(m=>m.k==='menu').flatMap(m=>(m.plats||[]).filter(p=>p.ing.includes(e.id)).map(p=>frShort(m.d)+' : '+p.nom));
-    return `<div class="item"><div class="h">${esc(frShort(e.d))}</div><div><div class="t">${esc(e.k==='etiq'?'Étiquette · ':'Livraison · ')}${esc(e.prod||'')}</div><div class="s">${esc([e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):''].filter(Boolean).join(' · '))}</div>${e.k==='etiq'?`<div class="s"><b>Utilisé dans :</b> ${esc(used.join(' · ')||'aucun plat relié')}</div>`:''}${(e.photos||[]).length?`<div class="thumbs">${e.photos.map(p=>`<img src="${p}" alt="Photo">`).join('')}</div>`:''}</div><div></div></div>`}).join('');
+    return `<div class="item"><div class="h">${esc(frShort(e.d))}</div><div><div class="t">${esc({etiq:'Étiquette · ',recep:'Livraison · ',viande:'Viande · '}[e.k])}${esc(e.k==='viande'?prodName(e):(e.prod||''))}</div><div class="s">${esc([e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):'',e.k==='viande'?origTxt(e):'',e.agr].filter(Boolean).join(' · '))}</div>${(e.k==='etiq'||e.k==='viande')?`<div class="s"><b>Utilisé dans :</b> ${esc(used.join(' · ')||'aucun plat relié')}</div>`:''}${(e.photos||[]).length?`<div class="thumbs">${e.photos.map(p=>`<img src="${p}" alt="Photo">`).join('')}</div>`:''}</div><div></div></div>`}).join('');
 }
 
 /* ---------- rapport de contrôle ---------- */
@@ -529,22 +588,24 @@ function report(from,to){
   const ko=L.filter(isKO);
   const cell=v=>esc(v??'');
   let h=`<div class="tools"><button class="btn" id="rPrint">Imprimer / PDF</button><button class="btn sec" id="rClose">Fermer le rapport</button></div>
-  <h1>Registre d'hygiène · ${cell(S.nom||'Mon établissement')}</h1>
-  <p>${cell(S.adr)}${S.siret?' · SIRET '+cell(S.siret):''}<br>Période du ${cell(frDate(from))} au ${cell(frDate(to))} · édité le ${cell(frDate(today()))} à ${hm()}</p>
+  <img src="logo-umih.png" alt="UMIH 43" style="height:34px;width:auto;margin-bottom:8px"><h1>Registre d'hygiène · ${cell(S.nom||'Mon établissement')}</h1>
+  <p>${cell(S.adr)}${S.siret?' · SIRET '+cell(S.siret):''}<br>${formLine()}Période du ${cell(frDate(from))} au ${cell(frDate(to))} · édité le ${cell(frDate(today()))} à ${hm()}</p>
   <h2>Synthèse</h2>
   <table><tr><th>Jours tenus</th><th>Relevés de température</th><th>Livraisons</th><th>Étiquettes conservées</th><th>Menus</th><th>Non-conformités</th></tr>
   <tr><td>${ds.length}</td><td>${L.filter(e=>e.k==='temp').length}</td><td>${L.filter(e=>e.k==='recep').length}</td><td>${L.filter(e=>e.k==='etiq').length}</td><td>${L.filter(e=>e.k==='menu').length}</td><td class="${ko.length?'ko':''}">${ko.length}</td></tr></table>
   <h2>Non-conformités et actions correctives</h2>
-  ${ko.length?`<div class="scroll"><table><tr><th>Date</th><th>Heure</th><th>Objet</th><th>Constat</th><th>Action corrective</th></tr>${ko.map(e=>`<tr><td>${cell(frShort(e.d))}</td><td>${cell(e.t)}</td><td>${e.k==='temp'?'Température · '+cell(e.eqNom):'Livraison · '+cell(e.four)}</td><td>${e.k==='temp'?cell(fmtT(e.v))+' (seuil '+cell(fmtT(e.seuil))+')':cell(e.prod)}</td><td class="${e.act?'':'ko'}">${cell(e.act||'Non renseignée')}</td></tr>`).join('')}</table></div>`:'<p>Aucune non-conformité enregistrée sur la période.</p>'}
+  ${ko.length?`<div class="scroll"><table><tr><th>Date</th><th>Heure</th><th>Objet</th><th>Constat</th><th>Action corrective</th></tr>${ko.map(e=>`<tr><td>${cell(frShort(e.d))}</td><td>${cell(e.t)}</td><td>${cell(koObj(e))}</td><td>${cell(koConstat(e))}</td><td class="${e.act?'':'ko'}">${cell(e.act||'Non renseignée')}</td></tr>`).join('')}</table></div>`:'<p>Aucune non-conformité enregistrée sur la période.</p>'}
   <h2>Relevés de températures</h2>`;
   const eqs=[...new Map(L.filter(e=>e.k==='temp').map(e=>[e.eq,e.eqNom])).entries()];
   h+=eqs.length?`<div class="scroll"><table><tr><th>Date</th>${eqs.map(([,n])=>`<th>${cell(n)}</th>`).join('')}</tr>${ds.map(d=>`<tr><td>${cell(frShort(d))}</td>${eqs.map(([id])=>{const r=L.filter(e=>e.d===d&&e.k==='temp'&&e.eq===id);return`<td>${r.map(e=>`<span class="${e.ok?'':'ko'}">${e.moNom?cell(e.moNom)+', ':''}${cell(e.t)} · ${cell(fmtT(e.v))}</span>`).join('<br>')||'–'}</td>`}).join('')}</tr>`).join('')}</table></div>`:'<p>Aucun relevé sur la période.</p>';
+  h+=reportExtra(L);
   h+=`<h2>Traçabilité jour par jour</h2>`;
-  ds.forEach(d=>{const D=L.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t));const R=D.filter(e=>e.k==='recep'),T=D.filter(e=>e.k==='etiq'),M=D.filter(e=>e.k==='menu');if(!R.length&&!T.length&&!M.length)return;
+  ds.forEach(d=>{const D=L.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t));const R=D.filter(e=>e.k==='recep'),T=D.filter(e=>e.k==='etiq'),M=D.filter(e=>e.k==='menu'),V=D.filter(e=>e.k==='viande');if(!R.length&&!T.length&&!M.length&&!V.length)return;
     h+=`<div class="day-block"><h3>${cell(frDate(d))}</h3>`;
     R.forEach(e=>{h+=`<p><b>Livraison ${cell(e.t)}</b> · ${cell(e.four)}${e.prod?' · '+cell(e.prod):''}${e.tp!=null?' · produit à '+cell(fmtT(e.tp)):''} · ${e.ok===false?'<span class="ko">Non conforme : '+cell(e.act)+'</span>':'acceptée'}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Bon de livraison">`).join('')}</div>`:''}`});
     T.forEach(e=>{h+=`<p><b>Produit entamé ${cell(e.t)}</b> · ${cell(e.prod)}${e.four?' · '+cell(e.four):''}${e.lot?' · lot '+cell(e.lot):''}${e.dlc?' · DLC '+cell(frShort(e.dlc)):''}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Étiquette">`).join('')}</div>`:''}`});
-    M.forEach(e=>{h+=`<p><b>Menu du jour</b></p>${(e.plats||[]).length?`<table><tr><th>Plat</th><th>Produits utilisés (lot)</th></tr>${e.plats.map(p=>`<tr><td>${cell(p.nom)}</td><td>${cell(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?(x.prod||'Produit')+(x.lot?' ('+x.lot+')':''):'produit supprimé'}).join(', ')||'non renseigné')}</td></tr>`).join('')}</table>`:''}${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Menu">`).join('')}</div>`:''}`});
+    V.forEach(e=>{h+=`<p><b>Viande ${cell(e.t)}</b> · ${cell(prodName(e))}${e.four?' · '+cell(e.four):''}${e.lot?' · lot '+cell(e.lot):''}${origTxt(e)?' · '+cell(origTxt(e)):''}${e.agr?' · '+cell(e.agr):''}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Étiquette viande">`).join('')}</div>`:''}`});
+    M.forEach(e=>{h+=`<p><b>Menu du jour</b></p>${(e.plats||[]).length?`<table><tr><th>Plat</th><th>Produits utilisés (lot)</th></tr>${e.plats.map(p=>`<tr><td>${cell(p.nom)}</td><td>${cell(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?prodName(x)+(x.lot?' ('+x.lot+')':''):'produit supprimé'}).join(', ')||'non renseigné')}</td></tr>`).join('')}</table>`:''}${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Menu">`).join('')}</div>`:''}`});
     h+='</div>'});
   if(!ds.length)h+='<p>Aucun enregistrement sur la période.</p>';
   h+=`<p style="margin-top:24px;font-size:13px;color:#555">Document établi à partir des enregistrements tenus par l'exploitant. Outil mis à disposition par l'UMIH 43.</p>`;
@@ -559,7 +620,7 @@ $('#report').addEventListener('click',ev=>{
 function renderReglages(){
   $('#sNom').value=S.nom;$('#sAdr').value=S.adr;$('#sSiret').value=S.siret;
   $('#equips').innerHTML=S.equip.map((q,i)=>`<div class="equip"><input type="text" value="${esc(q.nom)}" data-qi="${i}" data-f="nom" aria-label="Nom de l'appareil"><select data-qi="${i}" data-f="type" aria-label="Type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${k===q.type?' selected':''}>${t.lab}</option>`).join('')}</select><input type="text" inputmode="decimal" value="${String(q.seuil).replace('.',',')}" data-qi="${i}" data-f="seuil" aria-label="Seuil en °C"><button data-rmq="${i}" aria-label="Supprimer l'appareil">×</button></div>`).join('');
-  $('#adhInfo').innerHTML=adhHTML();
+  $('#adhInfo').innerHTML=adhHTML();renderReglagesExtra();
   $('#moms').innerHTML=(S.moments||[]).map((m,i)=>`<div class="moments"><input type="text" value="${esc(m.nom)}" data-mi="${i}" data-f="nom" aria-label="Nom du moment"><input type="time" value="${esc(m.h)}" data-mi="${i}" data-f="h" aria-label="Heure du rappel"><button data-rmm="${i}" aria-label="Supprimer ce moment">×</button></div>`).join('')||'<p style="color:var(--mut)">Aucun moment défini.</p>';
   $('#gcal').innerHTML=(S.moments||[]).map(m=>`<a class="btn sec small" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(gcalUrl(m))}">${esc(m.nom)} · ${esc(m.h)}</a>`).join('');
   const n=E.reduce((s,e)=>s+(e.photos||[]).reduce((a,p)=>a+p.length,0),0);
@@ -579,7 +640,7 @@ $('#equips').addEventListener('change',ev=>{const i=ev.target.dataset.qi;if(i==n
 $('#equips').addEventListener('click',ev=>{const i=ev.target.dataset.rmq;if(i==null)return;S.equip.splice(+i,1);saveS();renderReglages()});
 document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.add;const n=S.equip.filter(q=>q.type===t).length+1;S.equip.push({id:uid(),nom:{froid:'Frigo',congel:'Congélateur',chaud:'Bain-marie'}[t]+(n>1?' '+n:''),type:t,seuil:{froid:4,congel:-18,chaud:63}[t]});saveS();renderReglages()}));
 $('#exp').addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify({v:1,settings:S,entries:E})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='registre-hygiene-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Sauvegarde téléchargée.')}catch(x){toast('Téléchargement indisponible ici.')}});
-$('#imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.entries))throw 0;for(const e of j.entries){await DB.put(e)}if(j.settings){S=j.settings;await saveS()}E=await DB.all();render();toast(j.entries.length+' enregistrements restaurés.')}catch(x){toast('Ce fichier n’est pas une sauvegarde valide.')}ev.target.value=''});
+$('#imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.entries))throw 0;for(const e of j.entries){await DB.put(e)}if(j.settings){S=j.settings;ensureS();await saveS()}E=await DB.all();render();toast(j.entries.length+' enregistrements restaurés.')}catch(x){toast('Ce fichier n’est pas une sauvegarde valide.')}ev.target.value=''});
 $('#moms').addEventListener('change',ev=>{const i=ev.target.dataset.mi;if(i==null)return;const v=ev.target.value.trim();if(!v)return renderReglages();S.moments[i][ev.target.dataset.f]=v;S.moments.sort((a,b)=>mins(a.h)-mins(b.h));saveS();renderReglages()});
 $('#moms').addEventListener('click',ev=>{const i=ev.target.dataset.rmm;if(i==null)return;S.moments.splice(+i,1);saveS();renderReglages()});
 $('#addMom').addEventListener('click',()=>{S.moments=S.moments||[];S.moments.push({id:uid(),nom:'Relevé',h:'15:00'});S.moments.sort((a,b)=>mins(a.h)-mins(b.h));saveS();renderReglages()});
@@ -616,12 +677,223 @@ document.addEventListener('click',async ev=>{
 $('#mkReport').addEventListener('click',()=>report($('#rFrom').value||today(),$('#rTo').value||today()));
 $('#q').addEventListener('input',search);
 
+/* ---------- viandes, nettoyage, hygiène, cuisine ---------- */
+const ESP={boeuf:{lab:'Bœuf',bov:1,or:1},veau:{lab:'Veau',bov:1,or:1},porc:{lab:'Porc',or:1},ovin:{lab:'Agneau / mouton',or:1},chevre:{lab:'Chèvre'},cheval:{lab:'Cheval'},gibier:{lab:'Gibier'},volaille:{lab:'Volaille',or:1},autre:{lab:'Autre viande'}};
+const VT={decoupe:{lab:'Morceaux, pièces',s:4},hache:{lab:'Viande hachée',s:2},prepa:{lab:'Préparation (saucisse, farce)',s:4},abats:{lab:'Abats',s:3},conge:{lab:'Congelé, surgelé',s:-18}};
+const FREQ={jour:'Chaque jour',sem:'Chaque semaine',mois:'Chaque mois'};
+const SUB={refroid:'Refroidissement',remise:'Remise en température',decong:'Décongélation',friture:'Friture'};
+ACTS.viande=ACTS.recep;
+ACTS.hyg=['Corrigé immédiatement','Personne écartée du poste','Nettoyage refait','Produit retiré ou jeté','Dératiseur ou réparateur appelé'];
+ACTS.cuis=['Huile changée','Friteuse nettoyée, huile filtrée','Produits jetés','Refroidissement refait','Remise en température refaite','Décongélation refaite au frigo'];
+const PAYS=['France','Allemagne','Belgique','Espagne','Irlande','Italie','Luxembourg','Pays-Bas','Pologne','Portugal','Royaume-Uni','Suisse'];
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const origTxt=e=>{const q=ESP[e.esp];if(!q||!q.or)return'';const n=(e.nais||'').trim(),l=(e.elev||'').trim(),a=(e.abat||'').trim();
+  if(q.bov){if(!n||!l||!a)return'';if(n===l&&l===a)return'Origine : '+a;return'Né et élevé : '+uniq([n,l]).join(', ')+' et abattu : '+a}
+  if(!l||!a)return'';if(l===a)return'Origine : '+a;return'Élevé : '+l+' et abattu : '+a};
+const prodName=e=>e.k==='viande'?((ESP[e.esp]||{}).lab||'Viande')+(e.prod?' '+e.prod:''):(e.prod||'Produit');
+const vv=(vt,v)=>{if(v==null)return null;const s=VT[vt].s;return{ok:v<=s,ecart:Math.round((v-s)*10)/10,s}};
+const durMin=(a,b)=>(!a||!b)?null:(mins(b)-mins(a)+1440)%1440;
+function origLines(p){const L=(p.ing||[]).map(id=>E.find(y=>y.id===id)).filter(x=>x&&x.k==='viande'&&origTxt(x));return L.length?'<br>'+L.map(x=>esc(prodName(x)+' : '+origTxt(x))).join('<br>'):''}
+function netDue(d){
+  if(d>today())return[];
+  const N=E.filter(e=>e.k==='net');
+  return (S.net||[]).filter(q=>{
+    if(N.some(e=>e.tk===q.id&&e.d===d))return false;
+    if(q.freq==='jour')return true;
+    const last=N.filter(e=>e.tk===q.id&&e.d<=d).map(e=>e.d).sort().pop();
+    return !last||daysBetween(last,d)>=({sem:7,mois:31}[q.freq]||7);
+  });
+}
+function initF(k,e){
+  if(k==='viande'){F.esp=e?e.esp:'';F.vt=e?e.vt:'decoupe'}
+  if(k==='cuis'){F.sub=e?e.sub:'refroid';F.chg=e?e.chg:null;F.frig=e?e.frig!==false:true;F.ok=e?e.ok:true}
+  if(k==='hyg'){F.items=e?JSON.parse(JSON.stringify(e.items)):(S.chk||[]).map(c=>({id:c.id,nom:c.nom,ok:true}));F.ok=e?e.ok:true}
+}
+function cuisFields(sub,e){
+  const tail='<div id="vd"></div><div id="actBox"></div>';
+  const tv=v=>v==null?'':String(v).replace('.',',');
+  if(sub==='refroid')return`<label for="fNom">Plat</label><input type="text" id="fNom" value="${esc(e?.nom)}" placeholder="ex. blanquette de veau">
+    <div class="row"><div style="flex:1 1 130px"><label for="fH1">Heure à +63 °C</label><input type="time" id="fH1" value="${esc(e?e.h1:hm())}"></div><div style="flex:1 1 130px"><label for="fH2">Heure sous +10 °C</label><input type="time" id="fH2" value="${esc(e?.h2)}"></div></div>
+    <label for="fT2">Température à cœur en fin de refroidissement <small>(facultatif)</small></label><input type="text" id="fT2" inputmode="decimal" placeholder="°C" value="${tv(e?.t2)}">
+    <p class="hint">Objectif : passer de +63 °C à moins de +10 °C en 2 heures maximum, puis ranger au frais.</p>${tail}`;
+  if(sub==='remise')return`<label for="fNom">Plat</label><input type="text" id="fNom" value="${esc(e?.nom)}" placeholder="ex. blanquette de veau">
+    <div class="row"><div style="flex:1 1 130px"><label for="fH1">Heure à +10 °C <small>(sortie du froid)</small></label><input type="time" id="fH1" value="${esc(e?e.h1:hm())}"></div><div style="flex:1 1 130px"><label for="fH2">Heure à +63 °C</label><input type="time" id="fH2" value="${esc(e?.h2)}"></div></div>
+    <label for="fT2">Température à cœur atteinte <small>(facultatif)</small></label><input type="text" id="fT2" inputmode="decimal" placeholder="°C" value="${tv(e?.t2)}">
+    <p class="hint">Objectif : passer de +10 °C à +63 °C en moins d’1 heure.</p>${tail}`;
+  if(sub==='decong')return`<label for="fNom">Produit</label><input type="text" id="fNom" value="${esc(e?.nom)}" placeholder="ex. épaule d’agneau">
+    <div class="row"><div style="flex:1 1 130px"><label for="fH1">Heure de début</label><input type="time" id="fH1" value="${esc(e?e.h1:hm())}"></div><div style="flex:1 1 130px"><label for="fAvant">À utiliser avant le</label><input type="date" id="fAvant" value="${esc(e?.avant)}"></div></div>
+    <label>Décongélation en enceinte réfrigérée ?</label><div class="seg2"><button type="button" class="y" data-frig="1" aria-pressed="${F.frig!==false}">Oui, au frigo</button><button type="button" class="n" data-frig="0" aria-pressed="${F.frig===false}">Non</button></div>
+    <p class="hint">Un produit décongelé ne se recongèle pas.</p>${tail}`;
+  return`<label for="fNom">Friteuse</label><input type="text" id="fNom" value="${esc(e?e.nom:'Friteuse')}">
+    <label for="fPct">Composés polaires, en % <small>(testeur, facultatif)</small></label><input type="text" id="fPct" inputmode="decimal" placeholder="%" value="${tv(e?.pct)}">
+    <label>Huile changée aujourd’hui ?</label><div class="seg2"><button type="button" class="y" data-chg="1" aria-pressed="${F.chg===true}">Oui</button><button type="button" class="n" data-chg="0" aria-pressed="${F.chg===false}">Non</button></div>
+    <p class="hint">Au-delà de 25 % de composés polaires, l’huile est impropre : changez-la. Contrôle chaque jour ou avant chaque utilisation.</p>${tail}`;
+}
+function formExtra(k,e){
+  if(k==='viande'){
+    const fl=[...new Set(E.map(x=>x.four).filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('');
+    return`<h3>Viandes</h3><p class="hint">Bœuf, veau, porc, agneau, mouton… : photographiez l’étiquette ou le bon (origine, n° de lot, estampille).</p>
+    ${photoBlock('Étiquette ou bon de livraison')}
+    <label>Viande</label><div class="chips">${Object.entries(ESP).map(([k2,v])=>`<button type="button" data-esp="${k2}" aria-pressed="${F.esp===k2}">${v.lab}</button>`).join('')}</div>
+    <label>Type de produit</label><div class="chips">${Object.entries(VT).map(([k2,v])=>`<button type="button" data-vt="${k2}" aria-pressed="${F.vt===k2}">${v.lab}</button>`).join('')}</div>
+    <label for="fProd">Morceau <small>(facultatif)</small></label><input type="text" id="fProd" value="${esc(e?.prod)}" placeholder="ex. épaule, entrecôte, côte">
+    <div class="row"><div style="flex:1 1 140px"><label for="fFour">Fournisseur</label><input type="text" id="fFour" list="fourList" value="${esc(e?.four)}" autocomplete="off"><datalist id="fourList">${fl}</datalist></div>
+    <div style="flex:1 1 120px"><label for="fLot">N° de lot</label><input type="text" id="fLot" value="${esc(e?.lot)}"></div></div>
+    <label for="fAgr">N° d’agrément sanitaire <small>(estampille, ex. FR 43.157.001 CE)</small></label><input type="text" id="fAgr" value="${esc(e?.agr)}">
+    <div class="row"><div style="flex:1 1 120px" id="boxNais"><label for="fNais">Pays de naissance</label><input type="text" id="fNais" list="paysList" value="${esc(e?.nais)}"></div>
+    <div style="flex:1 1 120px"><label for="fElev">Pays d’élevage</label><input type="text" id="fElev" list="paysList" value="${esc(e?.elev)}"></div>
+    <div style="flex:1 1 120px"><label for="fAbat">Pays d’abattage</label><input type="text" id="fAbat" list="paysList" value="${esc(e?.abat)}"></div></div>
+    <datalist id="paysList">${PAYS.map(p=>`<option value="${p}">`).join('')}</datalist>
+    <label for="fDlc">DLC <small>(facultatif)</small></label><input type="date" id="fDlc" value="${esc(e?.dlc)}">
+    <label for="fTp">Température à réception <small>(facultatif)</small></label><input type="text" id="fTp" inputmode="decimal" placeholder="°C" value="${e&&e.tp!=null?String(e.tp).replace('.',','):''}">
+    <div id="vd"></div><div id="actBox"></div>`;
+  }
+  if(k==='net'){
+    if(e)return`<h3>Nettoyage</h3><p class="hint">${esc(frDate(day))}</p><p><b>${esc(e.tkNom)}</b></p><label for="fBy">Fait par <small>(facultatif)</small></label><input type="text" id="fBy" value="${esc(e.by)}">`;
+    const T=S.net||[],done=E.filter(x=>x.k==='net'&&x.d===day),due=new Set(netDue(day).map(q=>q.id));
+    const row=q=>{const d1=done.find(x=>x.tk===q.id);return`<button type="button" class="tk${due.has(q.id)?' due':''}" data-tk="${esc(q.id)}" aria-pressed="false"${d1?' disabled':''}><span><b>${esc(q.nom)}</b><small>${esc(FREQ[q.freq]||'')}${q.produit?' · '+esc(q.produit):''}${q.tact?' · contact '+esc(q.tact):''}${d1?' · fait à '+esc(d1.t):''}</small></span><span class="bx">✓</span></button>`};
+    return`<h3>Nettoyage et désinfection</h3><p class="hint">${esc(frDate(day))} · cochez ce que vous venez de faire.</p>
+    ${T.length?'':'<p>Ajoutez vos tâches dans Réglages.</p>'}
+    ${due.size?'<label>À faire</label>'+T.filter(q=>due.has(q.id)).map(row).join(''):''}
+    ${T.some(q=>!due.has(q.id))?'<label>Autres tâches</label>'+T.filter(q=>!due.has(q.id)).map(row).join(''):''}
+    ${due.size?'<div class="row" style="margin-top:10px"><button type="button" class="btn sec small" id="tkAll">Tout cocher (à faire)</button></div>':''}
+    <label for="fBy">Fait par <small>(facultatif)</small></label><input type="text" id="fBy">`;
+  }
+  if(k==='hyg'){
+    return`<h3>Contrôles d’hygiène</h3><p class="hint">${esc(frDate(day))} · pour chaque point, « Non » demande une action corrective.</p>
+    ${F.items.map(it=>`<div class="ck" data-ck="${esc(it.id)}"><span>${esc(it.nom)}</span><div class="seg2"><button type="button" class="y" data-ckv="1" aria-pressed="${it.ok}">Oui</button><button type="button" class="n" data-ckv="0" aria-pressed="${!it.ok}">Non</button></div></div>`).join('')||'<p>Ajoutez vos points de contrôle dans Réglages.</p>'}
+    <div id="actBox"></div><label for="fBy">Fait par <small>(facultatif)</small></label><input type="text" id="fBy" value="${esc(e?.by)}">`;
+  }
+  if(k==='cuis'){
+    return`<h3>Cuisine</h3><p class="hint">${esc(frDate(day))}</p><div class="chips">${Object.entries(SUB).map(([k2,v])=>`<button type="button" data-sub="${k2}" aria-pressed="${F.sub===k2}"${e&&F.sub!==k2?' disabled':''}>${v}</button>`).join('')}</div><div id="cuisF">${cuisFields(F.sub,e)}</div>`;
+  }
+  return'';
+}
+function vianCheck(keep){
+  const q=ESP[F.esp];const bn=$('#boxNais');if(bn)bn.style.display=q&&q.bov?'':'none';
+  const v=num($('#fTp')?$('#fTp').value:'');const r=F.vt&&v!=null?vv(F.vt,v):null;
+  let h='';
+  if(r)h+=r.ok?`<div class="verdict ok">Température conforme (seuil ${esc(seuilV(r.s))})</div>`:`<div class="verdict ko">${String(r.ecart).replace('.',',')} °C au-dessus du seuil (${esc(seuilV(r.s))})${r.ecart>=3?' : refusez ou isolez le produit':''}</div>`;
+  if(q&&q.or){const o=origTxt({esp:F.esp,nais:$('#fNais')?$('#fNais').value:'',elev:$('#fElev')?$('#fElev').value:'',abat:$('#fAbat')?$('#fAbat').value:''});
+    h+=o?`<div class="verdict ok">À afficher : ${esc(o)}</div>`:`<div class="verdict" style="background:var(--warns);color:var(--warn)">Origine incomplète : demandez-la à votre fournisseur, elle est à indiquer aux clients.</div>`}
+  const vd=$('#vd');if(vd)vd.innerHTML=h;
+  const prev=keep??($('#fAct')?$('#fAct').value:'');F.ok=r?r.ok:true;drawAct(null,prev);
+}
+const seuilV=s=>'≤ '+fmtT(s);
+function cuisCheck(keep){
+  const s=F.sub;let ok=true,msg='';const val=id=>$('#'+id)?$('#'+id).value:'';
+  if(s==='refroid'||s==='remise'){const d=durMin(val('fH1'),val('fH2')),t=num(val('fT2')),lim=s==='refroid'?120:60;
+    if(d!=null){const okt=t==null||(s==='refroid'?t<10:t>=63);ok=d<=lim&&okt;
+      msg=`<div class="verdict ${ok?'ok':'ko'}">Durée : ${d} min (maximum ${lim} min)${okt?'':s==='refroid'?' · température finale à +10 °C ou plus':' · température finale sous +63 °C'}</div>`}}
+  if(s==='friture'){const p=num(val('fPct'));if(p!=null){ok=p<=25;msg=`<div class="verdict ${ok?'ok':'ko'}">${String(p).replace('.',',')} % de composés polaires ${ok?'(≤ 25 %)':': huile impropre, à changer'}</div>`}}
+  if(s==='decong'&&F.frig===false){ok=false;msg='<div class="verdict ko">Décongélation hors enceinte réfrigérée : à éviter.</div>'}
+  const vd=$('#vd');if(vd)vd.innerHTML=msg;
+  const prev=keep??($('#fAct')?$('#fAct').value:'');F.ok=ok;drawAct(null,prev);
+}
+function pressOnly(b){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function extraClick(b){
+  if(b.dataset.esp){F.esp=b.dataset.esp;pressOnly(b);vianCheck();return true}
+  if(b.dataset.vt){F.vt=b.dataset.vt;pressOnly(b);vianCheck();return true}
+  if(b.dataset.tk){if(!b.disabled)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return true}
+  if(b.id==='tkAll'){form.querySelectorAll('.tk.due:not(:disabled)').forEach(x=>x.setAttribute('aria-pressed','true'));return true}
+  if(b.dataset.ckv!=null){const row=b.closest('.ck');pressOnly(b);const it=F.items.find(x=>x.id===row.dataset.ck);if(it)it.ok=b.dataset.ckv==='1';F.ok=!F.items.some(x=>!x.ok);drawAct(null,$('#fAct')?$('#fAct').value:'');return true}
+  if(b.dataset.sub){if(b.disabled)return true;F.sub=b.dataset.sub;pressOnly(b);F.chg=null;F.frig=true;$('#cuisF').innerHTML=cuisFields(F.sub,null);cuisCheck('');return true}
+  if(b.dataset.chg!=null){F.chg=b.dataset.chg==='1';pressOnly(b);return true}
+  if(b.dataset.frig!=null){F.frig=b.dataset.frig==='1';pressOnly(b);cuisCheck();return true}
+  return false;
+}
+function extraInput(ev){
+  const i=ev.target.id;
+  if(F&&F.k==='viande'&&['fTp','fNais','fElev','fAbat'].includes(i))vianCheck();
+  if(F&&F.k==='cuis'&&['fH1','fH2','fT2','fPct'].includes(i))cuisCheck();
+}
+function afterForm(k,e){
+  if(k==='viande')vianCheck(e?e.act||'':undefined);
+  if(k==='cuis')cuisCheck(e?e.act||'':undefined);
+  if(k==='hyg')drawAct(e);
+}
+function extraSave(save,base,act){
+  const v=id=>$('#'+id)?$('#'+id).value.trim():'';
+  if(F.k==='viande'){
+    if(!F.esp){toast('Choisissez la viande : bœuf, porc, agneau…');return false}
+    if(!F.photos.length&&!v('fFour')&&!v('fProd')){toast('Ajoutez la photo de l’étiquette ou le fournisseur.');return false}
+    save.push({...base,id:F.id||uid(),k:'viande',esp:F.esp,vt:F.vt,prod:v('fProd'),four:v('fFour'),lot:v('fLot'),agr:v('fAgr'),nais:ESP[F.esp].bov?v('fNais'):'',elev:v('fElev'),abat:v('fAbat'),dlc:v('fDlc'),tp:num(v('fTp')),ok:F.ok!==false,act:F.ok===false?act:'',photos:F.photos});
+  }
+  if(F.k==='net'){
+    if(F.id){const old=E.find(x=>x.id===F.id);if(old)save.push({...old,by:v('fBy')})}
+    else{const sel=[...form.querySelectorAll('.tk[aria-pressed=true]')].map(x=>x.dataset.tk);
+      if(!sel.length){toast('Cochez au moins une tâche faite.');return false}
+      sel.forEach(id=>{const q=(S.net||[]).find(x=>x.id===id);save.push({...base,id:uid(),k:'net',tk:id,tkNom:q?q.nom:'Tâche',by:v('fBy'),ok:true})})}
+  }
+  if(F.k==='hyg'){
+    if(!F.items.length){toast('Ajoutez d’abord vos points de contrôle dans Réglages.');return false}
+    save.push({...base,id:F.id||uid(),k:'hyg',items:F.items,ok:F.ok!==false,act:F.ok===false?act:'',by:v('fBy')});
+  }
+  if(F.k==='cuis'){
+    const s=F.sub;const o={...base,id:F.id||uid(),k:'cuis',sub:s,nom:v('fNom'),ok:F.ok!==false,act:F.ok===false?act:''};
+    if(s!=='friture'&&!o.nom){toast('Indiquez le plat ou le produit.');return false}
+    if(s==='refroid'||s==='remise'){o.h1=v('fH1');o.h2=v('fH2');o.t2=num(v('fT2'));if(!o.h1||!o.h2){toast('Indiquez les deux heures.');return false}o.dur=durMin(o.h1,o.h2)}
+    if(s==='decong'){o.h1=v('fH1');o.frig=F.frig!==false;o.avant=v('fAvant')}
+    if(s==='friture'){o.nom=o.nom||'Friteuse';o.pct=num(v('fPct'));o.chg=F.chg}
+    save.push(o);
+  }
+  return true;
+}
+function extraItem(e){
+  if(e.k==='viande'){const q=ESP[e.esp]||{lab:'Viande'},o=origTxt(e);
+    return{t:'Viande · '+q.lab+(e.prod?' · '+e.prod:''),s:[e.four,e.lot?'lot '+e.lot:'',o||(q.or?'origine à compléter':''),e.agr,e.tp!=null?'à '+fmtT(e.tp):'',e.ok===false?'Action : '+(e.act||'à noter'):''].filter(Boolean).join(' · '),
+      tag:e.ok===false?'<span class="tag ko">Non conforme</span>':(q.or&&!o?'<span class="tag wa">Origine à compléter</span>':'<span class="tag ok">Acceptée</span>')}}
+  if(e.k==='net')return{t:'Nettoyage · '+e.tkNom,s:e.by?'par '+e.by:'Fait',tag:'<span class="tag ok">Fait</span>'};
+  if(e.k==='hyg'){const bad=(e.items||[]).filter(i=>!i.ok);
+    return{t:'Contrôles d’hygiène',s:bad.length?bad.map(i=>i.nom).join(' ; ')+(e.act?' · Action : '+e.act:''):(e.items||[]).length+' points conformes'+(e.by?' · par '+e.by:''),tag:bad.length?'<span class="tag ko">'+bad.length+' à corriger</span>':'<span class="tag ok">Conforme</span>'}}
+  if(e.k==='cuis'){let s='';
+    if(e.sub==='refroid'||e.sub==='remise')s=(e.nom||'')+' · '+e.h1+' → '+e.h2+' ('+e.dur+' min)'+(e.t2!=null?' · '+fmtT(e.t2):'');
+    if(e.sub==='decong')s=(e.nom||'')+' · début '+e.h1+(e.frig?' · au frigo':' · hors frigo')+(e.avant?' · à utiliser avant '+frShort(e.avant):'');
+    if(e.sub==='friture')s=(e.nom||'Friteuse')+(e.pct!=null?' · '+String(e.pct).replace('.',',')+' % de composés polaires':'')+(e.chg===true?' · huile changée':'');
+    if(e.ok===false)s+=' · Action : '+(e.act||'à noter');
+    return{t:SUB[e.sub]||'Cuisine',s,tag:e.ok===false?'<span class="tag ko">Hors limite</span>':'<span class="tag ok">Conforme</span>'}}
+  return null;
+}
+const koObj=e=>e.k==='temp'?'Température · '+e.eqNom:e.k==='recep'?'Livraison · '+e.four:e.k==='viande'?'Viande · '+prodName(e):e.k==='hyg'?'Contrôle d’hygiène':(SUB[e.sub]||'Cuisine');
+const koConstat=e=>e.k==='temp'?fmtT(e.v)+' (seuil '+fmtT(e.seuil)+')':e.k==='recep'?(e.prod||''):e.k==='viande'?[e.lot?'lot '+e.lot:'',e.tp!=null?fmtT(e.tp):''].filter(Boolean).join(' · '):e.k==='hyg'?(e.items||[]).filter(i=>!i.ok).map(i=>i.nom).join(' ; '):extraItem(e).s;
+function formLine(){const f=S.form||{};return f.nom?'Personne formée à l’hygiène alimentaire : '+esc(f.nom)+(f.date?' ('+esc(frDate(f.date))+(f.orga?', '+esc(f.orga):'')+')':'')+'<br>':''}
+function reportExtra(L){
+  const c=v=>esc(v??'');let h='';
+  const V=L.filter(e=>e.k==='viande');
+  h+='<h2>Viandes : traçabilité et origine</h2>';
+  h+=V.length?`<div class="scroll"><table><tr><th>Date</th><th>Viande</th><th>Fournisseur</th><th>Lot</th><th>Origine</th><th>Agrément</th><th>DLC</th><th>Statut</th></tr>${V.map(e=>{const q=ESP[e.esp]||{},o=origTxt(e);return`<tr><td>${c(frShort(e.d))} ${c(e.t)}</td><td>${c(prodName(e))}</td><td>${c(e.four)}</td><td>${c(e.lot)}</td><td class="${q.or&&!o?'ko':''}">${c(o||(q.or?'À compléter':'–'))}</td><td>${c(e.agr)}</td><td>${e.dlc?c(frShort(e.dlc)):''}</td><td class="${e.ok===false?'ko':''}">${e.ok===false?'Non conforme : '+c(e.act):'Acceptée'+(e.tp!=null?' ('+c(fmtT(e.tp))+')':'')}</td></tr>`}).join('')}</table></div>`:'<p>Aucune viande enregistrée sur la période.</p>';
+  const N=L.filter(e=>e.k==='net');
+  h+='<h2>Plan de nettoyage et désinfection</h2>';
+  h+=(S.net||[]).length?`<div class="scroll"><table><tr><th>Tâche</th><th>Fréquence</th><th>Produit</th><th>Concentration</th><th>Contact</th><th>Méthode</th><th>Réalisé sur la période</th></tr>${S.net.map(q=>{const dd=N.filter(e=>e.tk===q.id).map(e=>e.d).sort();return`<tr><td>${c(q.nom)}</td><td>${c(FREQ[q.freq])}</td><td>${c(q.produit)}</td><td>${c(q.conc)}</td><td>${c(q.tact)}</td><td>${c(q.meth)}</td><td>${dd.length+' fois'+(dd.length&&dd.length<=14?' : '+dd.map(d=>c(frShort(d))).join(', '):'')}</td></tr>`}).join('')}</table></div>`:'<p>Aucun plan défini.</p>';
+  const H=L.filter(e=>e.k==='hyg');
+  h+='<h2>Contrôles d’hygiène (personnel, locaux)</h2>';
+  h+=H.length?`<div class="scroll"><table><tr><th>Date</th><th>Points conformes</th><th>Non-conformités et actions</th></tr>${H.map(e=>{const bad=(e.items||[]).filter(i=>!i.ok);return`<tr><td>${c(frShort(e.d))} ${c(e.t)}</td><td>${(e.items||[]).length-bad.length}/${(e.items||[]).length}${e.by?' · '+c(e.by):''}</td><td class="${bad.length&&!e.act?'ko':''}">${bad.length?c(bad.map(i=>i.nom).join(' ; '))+' → '+c(e.act||'Non renseignée'):'–'}</td></tr>`}).join('')}</table></div>`:'<p>Aucun contrôle enregistré sur la période.</p>';
+  const K=L.filter(e=>e.k==='cuis');
+  h+='<h2>Cuisine : refroidissement, remise en température, décongélation, friture</h2>';
+  h+=K.length?`<div class="scroll"><table><tr><th>Date</th><th>Type</th><th>Détail</th><th>Statut</th></tr>${K.map(e=>{const X=extraItem(e);return`<tr><td>${c(frShort(e.d))} ${c(e.t)}</td><td>${c(SUB[e.sub])}</td><td>${c(X.s)}</td><td class="${e.ok===false?'ko':''}">${e.ok===false?'Hors limite':'Conforme'}</td></tr>`}).join('')}</table></div>`:'<p>Aucun enregistrement sur la période.</p>';
+  return h;
+}
+function renderReglagesExtra(){
+  $('#netPlan').innerHTML=(S.net||[]).map((q,i)=>`<div class="ncard"><div class="equip" style="grid-template-columns:minmax(0,1fr) 140px 44px"><input type="text" value="${esc(q.nom)}" data-ni="${i}" data-f="nom" aria-label="Nom de la tâche"><select data-ni="${i}" data-f="freq" aria-label="Fréquence">${Object.entries(FREQ).map(([k,v])=>`<option value="${k}"${k===q.freq?' selected':''}>${v}</option>`).join('')}</select><button data-rmn="${i}" aria-label="Supprimer la tâche">×</button></div>
+    <div class="nrow"><input type="text" value="${esc(q.produit)}" data-ni="${i}" data-f="produit" placeholder="Produit utilisé" aria-label="Produit"><input type="text" value="${esc(q.conc)}" data-ni="${i}" data-f="conc" placeholder="Concentration" aria-label="Concentration"><input type="text" value="${esc(q.tact)}" data-ni="${i}" data-f="tact" placeholder="Temps de contact" aria-label="Temps de contact"></div>
+    <input type="text" style="margin-top:8px" value="${esc(q.meth)}" data-ni="${i}" data-f="meth" placeholder="Méthode (facultatif)" aria-label="Méthode"></div>`).join('')||'<p style="color:var(--mut)">Aucune tâche définie.</p>';
+  $('#chkList').innerHTML=(S.chk||[]).map((c,i)=>`<div class="moments" style="grid-template-columns:minmax(0,1fr) 44px"><input type="text" value="${esc(c.nom)}" data-ci="${i}" aria-label="Point de contrôle"><button data-rmc="${i}" aria-label="Supprimer ce point">×</button></div>`).join('')||'<p style="color:var(--mut)">Aucun point défini.</p>';
+  const f=S.form||{};$('#sFNom').value=f.nom||'';$('#sFDate').value=f.date||'';$('#sFOrg').value=f.orga||'';
+}
+$('#netPlan').addEventListener('change',ev=>{const i=ev.target.dataset.ni;if(i==null)return;S.net[i][ev.target.dataset.f]=ev.target.value.trim();saveS()});
+$('#netPlan').addEventListener('click',ev=>{const i=ev.target.dataset.rmn;if(i==null)return;S.net.splice(+i,1);saveS();renderReglages()});
+$('#addNet').addEventListener('click',()=>{S.net=S.net||[];S.net.push({id:uid(),nom:'Nouvelle tâche',freq:'jour',produit:'',conc:'',tact:'',meth:''});saveS();renderReglages()});
+$('#chkList').addEventListener('change',ev=>{const i=ev.target.dataset.ci;if(i==null)return;const v=ev.target.value.trim();if(!v)return renderReglages();S.chk[i].nom=v;saveS()});
+$('#chkList').addEventListener('click',ev=>{const i=ev.target.dataset.rmc;if(i==null)return;S.chk.splice(+i,1);saveS();renderReglages()});
+$('#addChk').addEventListener('click',()=>{S.chk=S.chk||[];S.chk.push({id:uid(),nom:'Nouveau point à contrôler'});saveS();renderReglages()});
+['sFNom','sFDate','sFOrg'].forEach(id=>$('#'+id).addEventListener('change',e=>{S.form=S.form||{};S.form[{sFNom:'nom',sFDate:'date',sFOrg:'orga'}[id]]=e.target.value.trim();saveS()}));
+
 /* ---------- exemples (marqués demo, effaçables) ---------- */
 function sketch(title,lines,color){const l=lines.map((t,i)=>`<text x="24" y="${92+i*30}" font-size="20" fill="#333">${t}</text>`).join('');return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="${130+lines.length*30}"><rect width="100%" height="100%" fill="#fff"/><rect width="100%" height="56" fill="${color}"/><text x="24" y="37" font-size="22" font-family="Arial" font-weight="bold" fill="#fff">${title}</text><g font-family="Arial">${l}</g></svg>`)}
 function seed(){
   const t=today(),y=addDays(t,-1),y2=addDays(t,-2);
-  const et1={id:'d-e1',demo:1,d:y,t:'09:40',k:'etiq',prod:'Crème liquide 35 %',four:'Laiterie du Velay',lot:'L2318',dlc:addDays(t,6),photos:[sketch('CRÈME 35 %',['Lot L2318','À consommer jusqu’au '+frShort(addDays(t,6)),'FR 43.157.001 CE'],'#0b5d63')]};
-  const et2={id:'d-e2',demo:1,d:t,t:'08:50',k:'etiq',prod:'Épaule de veau',four:'Boucherie Martin',lot:'V0412',dlc:addDays(t,3),photos:[sketch('VEAU · ÉPAULE',['Né, élevé, abattu : France','Lot V0412','DLC '+frShort(addDays(t,3))],'#8a2b1d')]};
+  const et1={id:'d-e1',demo:1,d:y,t:'09:40',k:'etiq',prod:'Crème liquide 35 %',four:'Laiterie du Velay',lot:'L2318',dlc:addDays(t,6),photos:[sketch('CRÈME 35 %',['Lot L2318','À consommer jusqu’au '+frShort(addDays(t,6)),'FR 43.157.001 CE'],'#05066f')]};
+  const et2={id:'d-e2',demo:1,d:t,t:'08:50',k:'etiq',prod:'Épaule de veau',four:'Boucherie Martin',lot:'V0412',dlc:addDays(t,3),photos:[sketch('VEAU · ÉPAULE',['Né, élevé, abattu : France','Lot V0412','DLC '+frShort(addDays(t,3))],'#d62a0d')]};
   return[
     {id:'d-t1',demo:1,mo:'m1',moNom:'Début de service',d:y2,t:'10:30',k:'temp',eq:'f1',eqNom:'Frigo',seuil:4,type:'froid',v:3.4,ok:true,act:''},
     {id:'d-t2',demo:1,mo:'m1',moNom:'Début de service',d:y2,t:'10:31',k:'temp',eq:'c1',eqNom:'Congélateur',seuil:-18,type:'congel',v:-19,ok:true,act:''},
@@ -632,6 +904,10 @@ function seed(){
     {id:'d-t5',demo:1,mo:'m1',moNom:'Début de service',d:t,t:'10:20',k:'temp',eq:'f1',eqNom:'Frigo',seuil:4,type:'froid',v:3.6,ok:true,act:''},
     {id:'d-r2',demo:1,d:t,t:'08:45',k:'recep',four:'Boucherie Martin',prod:'épaule de veau 3 kg',tp:2.4,ok:true,act:'',photos:[sketch('FACTURE F-2291',['Boucherie Martin','Épaule de veau 3,0 kg  lot V0412','Origine France'],'#5b3a29')]},
     et2,
+    {id:'d-v1',demo:1,d:t,t:'08:46',k:'viande',esp:'boeuf',vt:'decoupe',prod:'joue',four:'Boucherie Martin',lot:'B7730',agr:'FR 43.157.001 CE',nais:'France',elev:'France',abat:'France',dlc:addDays(t,4),tp:2.9,ok:true,act:'',photos:[sketch('BŒUF · JOUE',['Né, élevé, abattu : France','Lot B7730','FR 43.157.001 CE'],'#d62a0d')]},
+    {id:'d-n1',demo:1,d:y,t:'22:40',k:'net',tk:'n1',tkNom:'Plans de travail, planches et ustensiles',by:'',ok:true},
+    {id:'d-h1',demo:1,d:y,t:'10:40',k:'hyg',items:CHK0().map(c=>({id:c.id,nom:c.nom,ok:true})),ok:true,act:'',by:''},
+    {id:'d-c1',demo:1,d:y,t:'15:20',k:'cuis',sub:'refroid',nom:'Blanquette de veau',h1:'14:30',h2:'16:10',dur:100,t2:8,ok:true,act:''},
     {id:'d-m1',demo:1,d:t,t:'10:15',k:'menu',plats:[{nom:'Blanquette de veau',ing:['d-e2','d-e1']},{nom:'Crème brûlée',ing:['d-e1']}],photos:[sketch('MENU DU JOUR',['Blanquette de veau','Riz pilaf','Crème brûlée'],'#1b2a2e')]}];
 }
 
@@ -643,6 +919,7 @@ function seed(){
   if(!E.length&&!(await DB.get('seeded').catch(()=>false))){for(const e of seed())await DB.put(e).catch(()=>{});E=await DB.all().catch(()=>seed());await DB.set('seeded',true).catch(()=>{})}
   ACC=await DB.get('acces').catch(()=>null)||null;
   if(!S.moments){S.moments=JSON.parse(JSON.stringify(MOMS));await DB.set('settings',S).catch(()=>{})}
+  if(!S.net||!S.chk||!S.form){ensureS();await DB.set('settings',S).catch(()=>{})}
   $('#estab').textContent=S.nom||'Mon établissement';
   render();
   setInterval(()=>{if(view==='jour'&&!dlg.open)renderJour()},60000);
