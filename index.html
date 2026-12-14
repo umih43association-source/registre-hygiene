@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon registre hygiène</title>
+<meta name="claude:search" content="Registre d'hygiène simplifié pour petit restaurant, food truck ou traiteur sans salarié. On note les températures des frigos, on photographie bons de livraison, étiquettes et menu du jour, et l'outil range tout dans un classeur journalier imprimable pour un contrôle sanitaire, avec des rappels quotidiens de relevé. Ressemble à un carnet HACCP ou un cahier de traçabilité sur téléphone.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b5d63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Registre">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f7,#0f1416);--card:light-dark(#ffffff,#172024);--ink:light-dark(#121a1d,#e8eef0);--mut:light-dark(#5a676c,#97a6ab);
+--line:light-dark(#dfe5e7,#29353a);--pri:light-dark(#0b5d63,#5cc3c9);--pri2:light-dark(#e3f1f1,#123236);--onpri:light-dark(#fff,#061416);
+--ok:light-dark(#1f7a45,#63d08f);--oks:light-dark(#e3f4ea,#12301f);--bad:light-dark(#c4271c,#ff8076);--bads:light-dark(#fde6e3,#3a1714);--warn:light-dark(#9a5b00,#f2b35a);--warns:light-dark(#fcf0d9,#36280e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+img{max-width:100%;display:block}
+header{background:var(--pri);color:var(--onpri);padding:18px max(16px,4vw) 22px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:900px;margin:auto}
+header h1{font-size:clamp(26px,5vw,36px)}
+header p{margin:2px 0 0;opacity:.85;font-size:14px}
+.datebar{display:flex;align-items:center;gap:8px;max-width:900px;margin:14px auto 0}
+.datebar button{background:rgba(255,255,255,.16);border:0;color:inherit;border-radius:10px;min-width:44px;height:44px;font-size:20px}
+.datebar input{flex:1;height:44px;border-radius:10px;border:0;padding:0 12px;background:rgba(255,255,255,.95);color:#121a1d}
+main{max-width:900px;margin:auto;padding:16px max(16px,4vw)}
+.status{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:-34px 0 16px;position:relative}
+.status b{font-size:clamp(28px,6vw,40px);font-family:"Inter Tight",sans-serif;line-height:1}
+.status .lab{color:var(--mut);font-size:14px}
+.status .sep{width:1px;align-self:stretch;background:var(--line)}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:128px}
+.act svg{width:34px;height:34px;color:var(--pri)}
+.act strong{font-size:17px}
+.act span{color:var(--mut);font-size:14px}
+.act .n{margin-top:auto;font-weight:600;color:var(--pri);font-size:14px}
+.act.todo .n{color:var(--warn)}
+h2{font-size:22px;margin:26px 0 10px}
+.feed{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.item .h{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.item .t{font-weight:600}
+.item .s{font-size:14px;color:var(--mut)}
+.item .thumbs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.item .thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.ko{background:var(--bads);color:var(--bad)}.tag.info{background:var(--pri2);color:var(--pri)}
+.del{border:0;background:none;color:var(--mut);font-size:13px;padding:4px 0;text-decoration:underline}
+.empty{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--warns);color:var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;max-width:220px;border:0;background:none;height:62px;color:var(--mut);font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--pri)}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:600;background:var(--pri);color:var(--onpri)}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.ghost{background:none;color:var(--mut);border:1px solid var(--line)}
+.btn.small{min-height:40px;padding:0 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:80px;resize:vertical}
+dialog{border:0;border-radius:20px 20px 0 0;padding:0;width:100%;max-width:640px;margin:auto auto 0;max-height:92vh;background:var(--card);color:var(--ink)}
+@media(min-width:700px){dialog{border-radius:20px;margin:auto}}
+dialog::backdrop{background:rgba(8,14,16,.55)}
+.dlg{padding:20px 18px 24px}
+.dlg h3{font-size:24px;margin-bottom:4px}
+.dlg .hint{color:var(--mut);font-size:14px;margin:0 0 4px}
+.dlg .foot{display:flex;gap:10px;margin-top:20px;position:sticky;bottom:0;background:var(--card);padding-top:10px}
+.dlg .foot .btn{flex:1}
+.photo{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--line);border-radius:14px;min-height:96px;padding:14px;color:var(--pri);font-weight:600;text-align:center;cursor:pointer}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+.previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.previews figure{margin:0;position:relative}
+.previews img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.previews button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:16px;line-height:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.seg button[aria-pressed=true].y{background:var(--oks);color:var(--ok);border-color:var(--ok)}
+.seg button[aria-pressed=true].n{background:var(--bads);color:var(--bad);border-color:var(--bad)}
+.verdict{margin-top:8px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:15px}
+.verdict.ok{background:var(--oks);color:var(--ok)}.verdict.ko{background:var(--bads);color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:40px;padding:0 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.temps{display:flex;flex-direction:column;gap:10px}
+.temps .tr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center}
+.temps .tr span small{display:block;color:var(--mut);font-size:13px}
+.plat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.plat b{display:block}
+.plat span{font-size:14px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.days{display:flex;flex-direction:column;gap:8px}
+.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.day b{display:block}
+.day span{color:var(--mut);font-size:14px}
+.law{border-left:4px solid var(--pri);background:var(--card);border-radius:0 14px 14px 0;padding:14px 16px;margin-top:12px;font-size:15px}
+.law q{font-style:italic}
+.law cite{display:block;color:var(--mut);font-size:13px;font-style:normal;margin-top:6px}
+.equip{display:grid;grid-template-columns:minmax(0,1fr) 120px 90px 44px;gap:8px;align-items:center;margin-top:8px}
+.equip button{height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--bad)}
+#report{display:none;background:#fff;color:#111;padding:24px max(16px,4vw)}
+#report h1{font-size:28px}#report h2{font-size:19px;margin:22px 0 8px;border-bottom:2px solid #0b5d63;padding-bottom:4px}
+#report h3{font-size:16px;margin:14px 0 6px}
+#report table{border-collapse:collapse;width:100%;font-size:14px}
+#report th,#report td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+#report th{background:#eef3f3}
+#report .ko{color:#b3261e;font-weight:600}
+#report .ph{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+#report .ph img{width:220px;max-height:300px;object-fit:contain;border:1px solid #ccc}
+#report .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.scroll{overflow-x:auto}
+body.rep>*:not(#report):not(dialog){display:none}
+body.rep #report{display:block}
+body.rep{padding-bottom:0;background:#fff}
+@media print{#report .tools{display:none}#report{padding:0}#report .day-block{break-inside:avoid-page}}
+@media(max-width:520px){.equip{grid-template-columns:minmax(0,1fr) 92px 70px 44px}}
+@media(prefers-reduced-motion:no-preference){.act,.day{transition:transform .12s}.act:active,.day:active{transform:scale(.98)}}
+.rappel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bads);color:var(--ink);border:1px solid var(--bad);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.rappel b{color:var(--bad)}
+.moments{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center;margin-top:8px}
+.moments button{height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--bad)}
+input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg)}
+.gate{background:var(--card);border:2px solid var(--pri);border-radius:16px;padding:18px;margin-bottom:14px}
+.gate h3{font-size:21px;margin-bottom:6px}
+.gate p{margin:0 0 4px;color:var(--mut);font-size:15px}
+.lock{background:var(--warns);border:1px solid var(--warn);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.lock b{color:var(--warn)}
+.act[aria-disabled=true]{opacity:.45}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:20;max-width:90vw;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Mon registre hygiène</h1><p id="estab">Mon établissement</p></div>
+  </div>
+  <div class="datebar">
+    <button id="prev" aria-label="Jour précédent">‹</button>
+    <input type="date" id="day" aria-label="Jour affiché">
+    <button id="next" aria-label="Jour suivant">›</button>
+  </div>
+</header>
+
+<main id="v-jour">
+  <div class="status" id="status"></div>
+  <div id="gate"></div>
+  <div id="rappel"></div>
+  <div id="demoBar"></div>
+  <div class="actions" id="actions"></div>
+  <h2>Le classeur du jour</h2>
+  <div class="feed" id="feed"></div>
+</main>
+
+<main id="v-classeur" hidden>
+  <h2 style="margin-top:6px">Le classeur</h2>
+  <div class="card">
+    <h3 style="font-size:19px">Rapport pour un contrôle</h3>
+    <p class="hint" style="color:var(--mut);margin:4px 0 0">Tous les relevés, bons de livraison, étiquettes et menus de la période, avec les photos.</p>
+    <div class="row" style="margin-top:6px">
+      <div style="flex:1 1 140px"><label for="rFrom">Du</label><input type="date" id="rFrom"></div>
+      <div style="flex:1 1 140px"><label for="rTo">Au</label><input type="date" id="rTo"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="mkReport">Voir le rapport</button></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px">Retrouver un produit</h3>
+    <p style="color:var(--mut);margin:4px 0 0;font-size:15px">Le test que fait l'inspecteur : d'où vient ce produit, et dans quels plats est-il allé ?</p>
+    <label for="q">Produit, fournisseur ou n° de lot</label>
+    <input type="search" id="q" placeholder="ex. crème, Laiterie, L2318">
+    <div id="qres" class="feed" style="margin-top:10px"></div>
+  </div>
+  <h2>Jour par jour</h2>
+  <div class="days" id="days"></div>
+</main>
+
+<main id="v-reglages" hidden>
+  <h2 style="margin-top:6px">Réglages</h2>
+  <div class="card">
+    <label for="sNom">Nom de l'établissement</label><input type="text" id="sNom">
+    <label for="sAdr">Adresse</label><input type="text" id="sAdr">
+    <label for="sSiret">SIRET <small>(facultatif)</small></label><input type="text" id="sSiret" inputmode="numeric">
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px">Mes appareils de froid et de chaud</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Seuil maximum pour le froid, minimum pour le maintien au chaud. Pour un produit emballé, la température indiquée sur l'étiquette par le fabricant prime.</p>
+    <div id="equips"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sec small" data-add="froid">+ Frigo</button>
+      <button class="btn sec small" data-add="congel">+ Congélateur</button>
+      <button class="btn sec small" data-add="chaud">+ Maintien au chaud</button>
+    </div>
+  </div>
+  <div class="card" id="cAdh">
+    <h3 style="font-size:19px">Mon adhésion UMIH 43</h3>
+    <div id="adhInfo" style="margin-top:6px"></div>
+  </div>
+  <div class="card" id="cRappels">
+    <h3 style="font-size:19px">Mes rappels de relevé</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Les moments où vous relevez vos températures. L'outil vous signale ce qui manque, et votre téléphone peut vous le rappeler chaque jour.</p>
+    <div id="moms"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec small" id="addMom">+ Ajouter un moment</button></div>
+    <h3 style="font-size:17px;margin-top:20px">Recevoir une alerte sur mon téléphone</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 10px">Les rappels sont ajoutés à l'agenda de votre téléphone : il sonne chaque jour à l'heure choisie, même si l'outil est fermé.</p>
+    <div class="row"><button class="btn" id="ics">Ajouter à mon agenda (iPhone, Samsung, Outlook)</button></div>
+    <p style="font-size:15px;margin:12px 0 6px;font-weight:600">Vous utilisez Google Agenda ?</p>
+    <div class="row" id="gcal"></div>
+    <p style="color:var(--mut);font-size:14px;margin:10px 0 0">Si vous changez une heure, supprimez l'ancien rappel de votre agenda puis ajoutez le nouveau.</p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px">Sauvegarde</h3>
+    <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Vos données restent sur ce téléphone. Faites une sauvegarde chaque mois et gardez-la (mail, clé, Drive). Les documents de traçabilité se gardent en général 5 ans, et au moins jusqu'à la date limite du produit plus 6 mois pour les produits périssables.</p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sec" id="exp">Télécharger la sauvegarde</button>
+      <label class="btn ghost" style="display:inline-flex;align-items:center;margin:0;font-weight:600">Restaurer<input type="file" id="imp" accept="application/json,.json" hidden></label>
+    </div>
+    <p id="usage" style="color:var(--mut);font-size:14px;margin:10px 0 0"></p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px">Ce que l'on vous demandera au contrôle</h3>
+    <div class="law"><q>L'exploitant conserve les étiquettes de toutes ses matières premières, sous quelque forme que ce soit (découpées, scannées, prises en photo etc.) avec la date à laquelle elles ont été entamées. Il enregistre par ailleurs ce qu'il produit chaque jour, et dispose de fiches recette ou sait décrire ses recettes.</q><cite>Vade-mecum d'inspection général SSA, V.7 sept. 2026, ligne D1L03 (DGAL, ministère de l'Agriculture)</cite></div>
+    <div class="law">Petites structures : si vous êtes éligible aux mesures de flexibilité, les procédures peuvent être orales et la surveillance peut se limiter à l'enregistrement des <strong>non-conformités et des mesures correctives</strong>. Noter un relevé conforme reste votre meilleure preuve.<cite>Vade-mecum Remise directe V.3 sept. 2026 ; instruction technique DGAL/SDSSA/2024-528</cite></div>
+    <div class="law">Accepter une livraison sans bon de livraison ni autre document d'accompagnement peut valoir la note C. Un écart de température de +2 à +3 °C au-dessus du seuil vaut la note C, au-delà de +3 °C la note D.<cite>Vade-mecum Remise directe V.3, lignes D1L01 et C401L01</cite></div>
+    <div class="law">Les plats cuisinés maintenus au chaud doivent rester à +63 °C ou plus.<cite>Vade-mecum Remise directe V.3, ligne C401L02</cite></div>
+    <p style="font-size:14px;color:var(--mut);margin:12px 0 0">Cet outil vous aide à tenir vos enregistrements. Il ne remplace pas votre plan de maîtrise sanitaire ni le guide de bonnes pratiques d'hygiène (GBPH) de la restauration.</p>
+  </div>
+  <div class="card">
+    <button class="btn ghost" id="wipe">Effacer toutes les données de ce téléphone</button>
+  </div>
+</main>
+
+<div id="report"></div>
+
+<nav>
+  <button data-v="jour" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Aujourd'hui</button>
+  <button data-v="classeur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>Classeur</button>
+  <button data-v="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Réglages</button>
+</nav>
+
+<dialog id="dlg"><form class="dlg" id="form" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const hm=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const frDate=s=>parse(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const frShort=s=>parse(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const fmtT=v=>(v>0?'+':'')+String(v).replace('.',',')+' °C';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+
+/* ---------- stockage : IndexedDB, repli en mémoire ---------- */
+const DB={db:null,mem:{entries:[],settings:null}};
+DB.open=()=>new Promise(res=>{try{const r=indexedDB.open('registre-hygiene',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('entries',{keyPath:'id'});d.createObjectStore('kv')};r.onsuccess=()=>{DB.db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+DB.tx=(st,mode,fn)=>new Promise((res,rej)=>{const t=DB.db.transaction(st,mode);const s=t.objectStore(st);const out=fn(s);t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error)});
+DB.all=async()=>{if(!DB.db)return DB.mem.entries.slice();return await DB.tx('entries','readonly',s=>s.getAll())||[]};
+DB.put=async e=>{if(!DB.db){DB.mem.entries=DB.mem.entries.filter(x=>x.id!==e.id).concat(e);return}await DB.tx('entries','readwrite',s=>s.put(e))};
+DB.del=async id=>{if(!DB.db){DB.mem.entries=DB.mem.entries.filter(x=>x.id!==id);return}await DB.tx('entries','readwrite',s=>s.delete(id))};
+DB.clear=async()=>{if(!DB.db){DB.mem.entries=[];return}await DB.tx('entries','readwrite',s=>s.clear())};
+DB.get=async k=>{if(!DB.db)return DB.mem[k];return await DB.tx('kv','readonly',s=>s.get(k))};
+DB.set=async(k,v)=>{if(!DB.db){DB.mem[k]=v;return}await DB.tx('kv','readwrite',s=>s.put(v,k))};
+
+/* ---------- accès réservé aux adhérents ---------- */
+const API_URL='https://script.google.com/macros/s/AKfycbxQQcgOvT0pTxh-uQ1OR9ntCaCZJlMS1l4PyNrWviTntqSRrt_Y0Mb7fCOXacNhpmDLgA/exec';           /* URL du script Google (…/exec). Vide = mode test, sans contrôle. */
+const HORS_LIGNE_JOURS=7;   /* jours sans vérification avant de bloquer la saisie */
+let ACC=null;
+const daysBetween=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+function accessState(){
+  if(!API_URL)return{write:true,test:true};
+  if(!ACC||!ACC.siret)return{write:false,why:'none'};
+  const t=today();
+  if(!ACC.actif)return{write:false,why:ACC.raison||'inactif'};
+  if(ACC.fin&&t>ACC.fin)return{write:false,why:'expire'};
+  if(daysBetween(ACC.checked,t)>HORS_LIGNE_JOURS)return{write:false,why:'offline'};
+  return{write:true,soon:ACC.fin&&daysBetween(t,ACC.fin)<=30};
+}
+const WHY={none:'Activez votre accès avec le SIRET de votre établissement.',siret:'Ce SIRET n’est pas valide (14 chiffres).',inconnu:'Ce SIRET n’est pas enregistré comme adhérent UMIH 43.',email:'L’e-mail ne correspond pas à celui de votre adhésion.',paiement:'Votre adhésion est en attente de paiement.',expire:'Votre adhésion UMIH 43 n’est plus active.',inactif:'Votre adhésion UMIH 43 n’est pas active.',offline:'Votre adhésion n’a pas pu être vérifiée depuis plus de '+HORS_LIGNE_JOURS+' jours : connectez-vous à Internet.',technique:'Vérification impossible pour le moment. Réessayez plus tard.'};
+async function verifyAccess(siret,email){
+  const u=API_URL+'?siret='+encodeURIComponent(siret)+'&email='+encodeURIComponent(email);
+  const r=await fetch(u,{cache:'no-store'});const j=await r.json();
+  if(!j.ok)throw new Error(j.erreur||'technique');
+  ACC={siret,email,actif:!!j.actif,fin:j.fin||'',enseigne:j.enseigne||'',raison:j.raison||'',checked:today()};
+  await DB.set('acces',ACC);
+  if(ACC.actif&&ACC.enseigne&&!S.nom){S.nom=ACC.enseigne;await saveS()}
+  return ACC;
+}
+async function refreshAccess(){
+  if(!API_URL||!ACC||!ACC.siret||ACC.checked===today()||!navigator.onLine)return;
+  try{await verifyAccess(ACC.siret,ACC.email);render()}catch(x){}
+}
+function gateHTML(){
+  const st=accessState();
+  if(st.write){
+    if(st.soon)return`<div class="lock"><b>Votre adhésion se termine le ${esc(frDate(ACC.fin))}.</b><br>Pensez à la renouveler pour garder votre registre actif.</div>`;
+    return '';
+  }
+  if(st.why==='none'||!ACC||!ACC.siret)return`<div class="gate"><h3>Activez votre registre</h3><p>Outil réservé aux adhérents UMIH 43 à jour de cotisation.</p>
+    <label for="gSiret">SIRET de l’établissement</label><input type="text" id="gSiret" inputmode="numeric" autocomplete="off" placeholder="14 chiffres">
+    <label for="gMail">E-mail utilisé pour votre adhésion</label><input type="text" id="gMail" inputmode="email" autocomplete="email">
+    <p id="gMsg" style="color:var(--bad);margin-top:8px"></p>
+    <div class="row" style="margin-top:8px"><button class="btn" id="gGo">Activer</button></div></div>`;
+  return`<div class="lock"><b>Saisie bloquée.</b> ${esc(WHY[st.why]||WHY.inactif)}<br>Vos enregistrements restent consultables et imprimables dans le Classeur.
+    <div class="row" style="margin-top:10px"><button class="btn small" id="gRetry">Vérifier à nouveau</button></div></div>`;
+}
+function adhHTML(){
+  if(!API_URL)return'<p style="color:var(--mut);margin:0">Version de test : pas de contrôle d’adhésion.</p>';
+  if(!ACC||!ACC.siret)return'<p style="color:var(--mut);margin:0">Pas encore activé. Rendez-vous sur l’écran Aujourd’hui.</p>';
+  const st=accessState();
+  return`<p style="margin:0">${st.write?'<span class="tag ok">Active</span>':'<span class="tag ko">Inactive</span>'} SIRET ${esc(ACC.siret)}</p>
+  <p style="color:var(--mut);font-size:15px;margin:6px 0 0">${ACC.fin?'Fin d’adhésion : '+esc(frDate(ACC.fin))+'<br>':''}Dernière vérification : ${esc(frDate(ACC.checked))}</p>
+  <div class="row" style="margin-top:10px"><button class="btn sec small" id="gRetry2">Vérifier maintenant</button><button class="btn ghost small" id="gReset">Changer de SIRET</button></div>`;
+}
+const MOMS=[{id:'m1',nom:'Début de service',h:'10:30'},{id:'m2',nom:'Fin de service',h:'22:30'}];
+const DEFAULT={nom:'',adr:'',siret:'',moments:MOMS,equip:[{id:'f1',nom:'Frigo',type:'froid',seuil:4},{id:'c1',nom:'Congélateur',type:'congel',seuil:-18}]};
+let S=null,E=[],day=today(),view='jour';
+
+const TYPES={froid:{lab:'Froid',sens:'max'},congel:{lab:'Congélation',sens:'max'},chaud:{lab:'Maintien au chaud',sens:'min'}};
+const seuilTxt=q=>TYPES[q.type].sens==='max'?'≤ '+fmtT(q.seuil):'≥ '+fmtT(q.seuil);
+const verdict=(q,v)=>{if(v==null)return null;const ok=TYPES[q.type].sens==='max'?v<=q.seuil:v>=q.seuil;const ecart=Math.round((TYPES[q.type].sens==='max'?v-q.seuil:q.seuil-v)*10)/10;return{ok,ecart}};
+
+/* ---------- photos : réduites avant stockage ---------- */
+const shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const M=1400,k=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};img.onerror=()=>res(null);img.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)});
+
+/* ---------- icônes des actions ---------- */
+const IC={
+temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>',
+recep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+etiq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'};
+
+/* ---------- vue du jour ---------- */
+const mins=h=>{const[a,b]=String(h||'0:0').split(':').map(Number);return a*60+(b||0)};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const momOf=t=>{const m=S.moments||[];if(!m.length)return null;return m.slice().sort((a,b)=>Math.abs(mins(a.h)-mins(t))-Math.abs(mins(b.h)-mins(t)))[0]};
+function dueList(d){
+  if(d>today()||!S.equip.length)return[];
+  const T=E.filter(e=>e.d===d&&e.k==='temp');
+  return (S.moments||[]).filter(m=>d<today()||mins(m.h)<=nowM()).map(m=>({m,left:S.equip.filter(q=>!T.some(e=>e.eq===q.id&&(e.mo?e.mo===m.id:momOf(e.t)?.id===m.id)))})).filter(x=>x.left.length);
+}
+function dayEntries(d){return E.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t))}
+function isKO(e){return (e.k==='temp'&&e.ok===false)||(e.k==='recep'&&e.ok===false)}
+function renderJour(){
+  $('#day').value=day;
+  const L=dayEntries(day);
+  const temps=L.filter(e=>e.k==='temp'),eqDone=new Set(temps.map(e=>e.eq));
+  const ko=L.filter(isKO),koOpen=ko.filter(e=>!e.act);
+  const due=dueList(day),left=due.reduce((a,x)=>a+x.left.length,0);
+  const next=day===today()?(S.moments||[]).filter(m=>mins(m.h)>nowM()).sort((a,b)=>mins(a.h)-mins(b.h))[0]:null;
+  $('#rappel').innerHTML=due.length?due.map(x=>`<div class="rappel"><span><b>Rappel · ${esc(x.m.nom)} (${esc(x.m.h)})</b><br>${x.left.length} appareil${x.left.length>1?'s':''} à relever : ${esc(x.left.map(q=>q.nom).join(', '))}</span><button class="btn small" data-mom="${esc(x.m.id)}">Relever maintenant</button></div>`).join(''):'';
+  $('#status').innerHTML=`<div><b>${L.length}</b><div class="lab">enregistrement${L.length>1?'s':''}<br>${day===today()?"aujourd'hui":frShort(day)}</div></div><div class="sep"></div>
+  <div><b style="color:${ko.length?'var(--bad)':'var(--ok)'}">${ko.length}</b><div class="lab">non-conformité${ko.length>1?'s':''}<br>${koOpen.length?koOpen.length+' sans action notée':'traitée'+(ko.length>1?'s':'')}</div></div>`;
+  const cnt=k=>L.filter(e=>e.k===k).length;
+  const A=[
+    {k:'temp',t:'Températures',s:'Frigo, congélateur, maintien au chaud',n:left?left+' relevé'+(left>1?'s':'')+' en retard':(next?'Prochain : '+next.nom.toLowerCase()+' à '+next.h:'Tout est relevé'),todo:left>0},
+    {k:'recep',t:'Livraison',s:'Photo du bon ou de la facture',n:cnt('recep')?cnt('recep')+' notée'+(cnt('recep')>1?'s':''):'Aucune pour l’instant'},
+    {k:'etiq',t:'Étiquettes',s:'Photo des produits entamés',n:cnt('etiq')?cnt('etiq')+' produit'+(cnt('etiq')>1?'s':''):'Aucune pour l’instant'},
+    {k:'menu',t:'Menu du jour',s:'Photo + produits utilisés',n:cnt('menu')?'Menu enregistré':'Pas encore de menu',todo:!cnt('menu')&&day===today()}];
+  $('#gate').innerHTML=gateHTML();const W=accessState().write;if(!W)$('#rappel').innerHTML='';
+  $('#actions').innerHTML=A.map(a=>`<button class="act${a.todo&&W?' todo':''}" aria-disabled="${!W}" data-open="${a.k}">${IC[a.k]}<strong>${a.t}</strong><span>${a.s}</span><span class="n">${a.n}</span></button>`).join('');
+  $('#feed').innerHTML=L.length?L.map(itemHTML).join(''):`<div class="empty">Rien d'enregistré le ${frDate(day)}.<br>Commencez par vos températures.</div>`;
+  const demo=E.some(e=>e.demo);
+  $('#demoBar').innerHTML=demo?`<div class="demo"><span>Ce sont des exemples pour découvrir l'outil.</span><button class="btn small" id="clearDemo">Effacer les exemples et commencer</button></div>`:'';
+}
+function itemHTML(e){
+  let t='',s='',tag='',ph=e.photos||[];
+  const eq=S.equip.find(q=>q.id===e.eq);
+  if(e.k==='temp'){t=(eq?eq.nom:e.eqNom||'Appareil')+' : '+fmtT(e.v);s=(e.moNom?e.moNom+' · ':'')+(e.ok?'Conforme (seuil '+(eq?seuilTxt(eq):'')+')':'Action : '+(e.act||'à noter'));tag=e.ok?'<span class="tag ok">Conforme</span>':'<span class="tag ko">Hors seuil</span>'}
+  if(e.k==='recep'){t='Livraison · '+(e.four||'Fournisseur');s=[e.prod,e.tp!=null?'produit à '+fmtT(e.tp):'',e.ok===false?'Action : '+(e.act||'à noter'):''].filter(Boolean).join(' · ');tag=e.ok===false?'<span class="tag ko">Non conforme</span>':'<span class="tag ok">Acceptée</span>'}
+  if(e.k==='etiq'){t='Étiquette · '+(e.prod||'Produit');s=[e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):''].filter(Boolean).join(' · ')||'Entamé ce jour';tag='<span class="tag info">Entamé</span>'}
+  if(e.k==='menu'){t='Menu du jour';s=(e.plats||[]).map(p=>p.nom).join(' · ')||'Photo du menu';tag='<span class="tag info">'+(e.plats||[]).length+' plat'+((e.plats||[]).length>1?'s':'')+'</span>'}
+  return `<div class="item"><div class="h">${esc(e.t)}</div><div><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div>${ph.length?`<div class="thumbs">${ph.map(p=>`<img src="${p}" alt="Photo jointe">`).join('')}</div>`:''}<button class="del" data-edit="${esc(e.id)}">Modifier</button></div><div>${tag}</div></div>`;
+}
+
+/* ---------- formulaires ---------- */
+let F=null;
+const dlg=$('#dlg'),form=$('#form');
+const photoBlock=(lab)=>`<label>${lab}</label><label class="photo" style="margin:0"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>Prendre une photo<input type="file" accept="image/*" capture="environment" multiple id="fPh"></label><div class="previews" id="prev"></div>`;
+const drawPrev=()=>{const p=$('#prev');if(p)p.innerHTML=F.photos.map((s,i)=>`<figure><img src="${s}" alt="Photo ${i+1}"><button type="button" data-rmph="${i}" aria-label="Retirer la photo">×</button></figure>`).join('')};
+const segBlock=(id,lab,yes,no,val)=>`<label>${lab}</label><div class="seg" id="${id}"><button type="button" class="y" data-v="1" aria-pressed="${val===true}">${yes}</button><button type="button" class="n" data-v="0" aria-pressed="${val===false}">${no}</button></div>`;
+const footer=(del)=>`<div class="foot">${del?'<button type="button" class="btn ghost" id="fDel">Supprimer</button>':'<button type="button" class="btn ghost" id="fCancel">Annuler</button>'}<button type="submit" class="btn" id="fSave">Enregistrer</button></div>`;
+const ACTS={temp:['Produits déplacés dans un autre frigo','Thermostat réglé, nouveau relevé dans 1 h','Produits sensibles jetés','Réparateur appelé'],recep:['Livraison refusée','Produit refusé, le reste accepté','Accepté avec réserve notée sur le bon','Fournisseur prévenu']};
+
+function openForm(k,e,mo){
+  if(!accessState().write){toast(ACC&&ACC.siret?'Saisie bloquée : '+(WHY[accessState().why]||''):'Activez d’abord votre registre avec votre SIRET.');return}
+  F={mo:mo||(e&&e.mo)||(momOf(hm())||{}).id,k,id:e?e.id:null,photos:e?(e.photos||[]).slice():[],ok:e?e.ok:true,plats:e&&e.plats?JSON.parse(JSON.stringify(e.plats)):[],sel:[]};
+  let h='';
+  if(k==='temp'){
+    const L=dayEntries(day).filter(x=>x.k==='temp');
+    const only=e?S.equip.filter(q=>q.id===e.eq):S.equip;
+    h=`<h3>Températures</h3><p class="hint">${esc(frDate(day))} · relevez chaque appareil, la valeur lue sur le thermomètre.</p>
+    ${(S.moments||[]).length?`<label>Moment du relevé</label><div class="chips" id="moChips">${S.moments.map(m=>`<button type="button" data-mo="${esc(m.id)}" aria-pressed="${m.id===F.mo}">${esc(m.nom)} · ${esc(m.h)}</button>`).join('')}</div><label>Relevés</label>`:''}
+    <div class="temps">${only.map(q=>{const last=e||L.filter(x=>x.eq===q.id&&x.mo===F.mo).pop();return`<div class="tr"><span><b>${esc(q.nom)}</b><small>${TYPES[q.type].lab} · seuil ${seuilTxt(q)}${!e&&last?' · déjà relevé à '+esc(last.t):''}</small></span><input type="text" inputmode="decimal" data-eq="${q.id}" aria-label="Température ${esc(q.nom)}" placeholder="°C" value="${e?String(e.v).replace('.',','):''}"></div>`}).join('')||'<p>Ajoutez vos appareils dans Réglages.</p>'}</div>
+    <div id="vd"></div><div id="actBox"></div>`;
+  }
+  if(k==='recep'){
+    h=`<h3>Livraison</h3><p class="hint">Photographiez le bon de livraison ou la facture : c'est votre preuve d'origine.</p>
+    ${photoBlock('Bon de livraison / facture')}
+    <label for="fFour">Fournisseur</label><input type="text" id="fFour" list="fourList" value="${esc(e?.four)}" autocomplete="off"><datalist id="fourList">${[...new Set(E.map(x=>x.four).filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist>
+    <label for="fProd">Produits livrés <small>(facultatif)</small></label><input type="text" id="fProd" value="${esc(e?.prod)}" placeholder="ex. crème, beurre, volaille">
+    <label for="fTp">Température d'un produit frais à réception <small>(facultatif)</small></label><input type="text" id="fTp" inputmode="decimal" value="${e&&e.tp!=null?String(e.tp).replace('.',','):''}" placeholder="°C">
+    ${segBlock('fOk','Contrôle à réception','Tout est conforme','Problème',F.ok)}<div id="actBox"></div>`;
+  }
+  if(k==='etiq'){
+    h=`<h3>Étiquette</h3><p class="hint">Quand vous ouvrez un produit, photographiez son étiquette (nom, lot, DLC, estampille).</p>
+    ${photoBlock('Étiquette du produit')}
+    <label for="fProd">Produit</label><input type="text" id="fProd" value="${esc(e?.prod)}" placeholder="ex. Crème liquide 35 %">
+    <div class="row"><div style="flex:1 1 140px"><label for="fFour">Fournisseur / marque</label><input type="text" id="fFour" list="fourList" value="${esc(e?.four)}" autocomplete="off"><datalist id="fourList">${[...new Set(E.map(x=>x.four).filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>
+    <div style="flex:1 1 120px"><label for="fLot">N° de lot <small>(facultatif)</small></label><input type="text" id="fLot" value="${esc(e?.lot)}"></div></div>
+    <label for="fDlc">DLC ou DDM <small>(facultatif)</small></label><input type="date" id="fDlc" value="${esc(e?.dlc)}">`;
+  }
+  if(k==='menu'){
+    const from=addDays(day,-10);
+    const prods=E.filter(x=>x.k==='etiq'&&x.d>=from&&x.d<=day).sort((a,b)=>b.d.localeCompare(a.d));
+    F.prods=prods;
+    h=`<h3>Menu du jour</h3><p class="hint">Photographiez l'ardoise, puis indiquez pour chaque plat les produits entamés utilisés. C'est votre traçabilité interne.</p>
+    ${photoBlock('Ardoise ou carte du jour')}
+    <label>Plats du jour</label><div id="plats"></div>
+    <label for="fPlat">Ajouter un plat</label><input type="text" id="fPlat" placeholder="ex. Blanquette de veau">
+    <label>Produits utilisés pour ce plat <small>(étiquettes des 10 derniers jours)</small></label>
+    <div class="chips" id="chips">${prods.length?prods.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="false">${esc(p.prod||'Produit')}${p.lot?' · '+esc(p.lot):''}</button>`).join(''):'<span style="color:var(--mut);font-size:14px">Photographiez d’abord vos étiquettes, elles apparaîtront ici.</span>'}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sec small" id="addPlat">+ Ajouter ce plat</button></div>`;
+  }
+  form.innerHTML=h+footer(!!e);
+  drawPrev();if(k==='menu')drawPlats();
+  if(k==='recep')drawAct(e);
+  if(k==='temp'&&e)tempCheck(e.act);
+  try{dlg.showModal()}catch(x){dlg.setAttribute('open','')}
+}
+function drawAct(e,val){
+  const box=$('#actBox');if(!box)return;
+  if(F.ok!==false){box.innerHTML='';return}
+  const k=F.k;
+  box.innerHTML=`<label for="fAct">Action corrective <small>(obligatoire)</small></label><div class="chips" style="margin-bottom:8px">${ACTS[k].map(a=>`<button type="button" data-act="${esc(a)}">${esc(a)}</button>`).join('')}</div><textarea id="fAct" placeholder="Ce que vous avez fait">${esc(val??e?.act??'')}</textarea>`;
+}
+function tempCheck(keep){
+  const ins=[...form.querySelectorAll('[data-eq]')];let ko=[],msgs=[];
+  ins.forEach(i=>{const q=S.equip.find(x=>x.id===i.dataset.eq),v=num(i.value),r=verdict(q,v);if(!r)return;
+    if(r.ok)msgs.push(`<div class="verdict ok">${esc(q.nom)} : conforme</div>`);
+    else{ko.push(q);msgs.push(`<div class="verdict ko">${esc(q.nom)} : ${fmtT(v)}, ${String(r.ecart).replace(".",",")} °C ${TYPES[q.type].sens==='max'?'au-dessus':'en dessous'} du seuil${r.ecart>=3&&TYPES[q.type].sens==='max'?' : vérifiez les produits sans attendre':''}</div>`)}});
+  $('#vd').innerHTML=msgs.join('');
+  const prevAct=keep??($('#fAct')?$('#fAct').value:'');
+  F.ok=!ko.length;
+  drawAct(null,prevAct);
+}
+function drawPlats(){$('#plats').innerHTML=F.plats.length?F.plats.map((p,i)=>`<div class="plat"><b>${esc(p.nom)}</b><span>${p.ing.length?esc(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?x.prod:'?'}).join(', ')):'Aucun produit relié'}</span> <button type="button" class="del" data-rmplat="${i}">Retirer</button></div>`).join(''):'<p style="color:var(--mut);font-size:14px;margin:0">Aucun plat pour l’instant.</p>'}
+
+form.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='fCancel'){dlg.close();return}
+  if(b.id==='fDel'){if(F.id){const old=E.find(x=>x.id===F.id);await DB.del(F.id);E=E.filter(x=>x.id!==F.id);dlg.close();render();undoToast(old)}return}
+  if(b.dataset.rmph!=null){F.photos.splice(+b.dataset.rmph,1);drawPrev();return}
+  if(b.closest('.seg')){F.ok=b.dataset.v==='1';b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawAct(null,$('#fAct')?$('#fAct').value:'');return}
+  if(b.dataset.act){const t=$('#fAct');t.value=t.value?t.value+' ; '+b.dataset.act:b.dataset.act;return}
+  if(b.dataset.mo){F.mo=b.dataset.mo;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(b.dataset.p){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);return}
+  if(b.id==='addPlat'){const n=$('#fPlat').value.trim();if(!n){$('#fPlat').focus();return}F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p)});$('#fPlat').value='';form.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed','false'));drawPlats();return}
+  if(b.dataset.rmplat!=null){F.plats.splice(+b.dataset.rmplat,1);drawPlats();return}
+});
+form.addEventListener('input',ev=>{if(ev.target.dataset.eq)tempCheck()});
+form.addEventListener('change',async ev=>{
+  if(ev.target.id==='fPh'){const files=[...ev.target.files];for(const f of files){const s=await shrink(f);if(s)F.photos.push(s)}ev.target.value='';drawPrev()}
+});
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const base={d:day,t:F.id?(E.find(x=>x.id===F.id)||{}).t||hm():hm()};
+  const act=$('#fAct')?$('#fAct').value.trim():'';
+  if(F.ok===false&&!act&&$('#fAct')){$('#fAct').focus();toast('Notez ce que vous avez fait : c’est ce que l’inspecteur regarde.');return}
+  const save=[];
+  if(F.k==='temp'){
+    form.querySelectorAll('[data-eq]').forEach(i=>{const v=num(i.value);if(v==null)return;const q=S.equip.find(x=>x.id===i.dataset.eq),r=verdict(q,v);
+      const mo=(S.moments||[]).find(m=>m.id===F.mo);save.push({...base,mo:mo?mo.id:'',moNom:mo?mo.nom:'',id:F.id||uid(),k:'temp',eq:q.id,eqNom:q.nom,seuil:q.seuil,type:q.type,v,ok:r.ok,act:r.ok?'':act})});
+    if(!save.length){toast('Saisissez au moins une température.');return}
+  }
+  if(F.k==='recep'){if(!F.photos.length&&!$('#fFour').value.trim()){toast('Ajoutez la photo du bon ou le nom du fournisseur.');return}
+    save.push({...base,id:F.id||uid(),k:'recep',four:$('#fFour').value.trim(),prod:$('#fProd').value.trim(),tp:num($('#fTp').value),ok:F.ok!==false,act:F.ok===false?act:'',photos:F.photos})}
+  if(F.k==='etiq'){if(!F.photos.length&&!$('#fProd').value.trim()){toast('Ajoutez la photo de l’étiquette ou le nom du produit.');return}
+    save.push({...base,id:F.id||uid(),k:'etiq',prod:$('#fProd').value.trim(),four:$('#fFour').value.trim(),lot:$('#fLot').value.trim(),dlc:$('#fDlc').value,photos:F.photos})}
+  if(F.k==='menu'){const n=$('#fPlat').value.trim();if(n)F.plats.push({nom:n,ing:[...form.querySelectorAll('#chips [aria-pressed=true]')].map(x=>x.dataset.p)});
+    if(!F.photos.length&&!F.plats.length){toast('Ajoutez la photo du menu ou un plat.');return}
+    save.push({...base,id:F.id||uid(),k:'menu',plats:F.plats,photos:F.photos})}
+  for(const e of save){await DB.put(e);E=E.filter(x=>x.id!==e.id).concat(e)}
+  dlg.close();render();toast(save.some(x=>x.ok===false)?'Enregistré, avec l’action corrective.':'Enregistré dans le classeur du jour.');
+});
+let undoBuf=null;
+function undoToast(old){undoBuf=old;const t=$('#toast');t.innerHTML='Supprimé. <button class="btn small sec" id="undo" style="margin-left:8px">Annuler</button>';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',5000)}
+$('#toast').addEventListener('click',async ev=>{if(ev.target.id==='undo'&&undoBuf){await DB.put(undoBuf);E.push(undoBuf);undoBuf=null;$('#toast').style.display='none';render()}});
+
+/* ---------- classeur ---------- */
+function renderClasseur(){
+  if(!$('#rFrom').value){$('#rFrom').value=addDays(today(),-6);$('#rTo').value=today()}
+  const ds=[...new Set(E.map(e=>e.d))].sort().reverse();
+  $('#days').innerHTML=ds.length?ds.map(d=>{const L=dayEntries(d),ko=L.filter(isKO).length;return`<button class="day" data-goto="${d}"><div><b>${esc(frDate(d))}</b><span>${['temp','recep','etiq','menu'].map(k=>{const n=L.filter(e=>e.k===k).length;return n?n+' '+{temp:'relevé',recep:'livraison',etiq:'étiquette',menu:'menu'}[k]+(n>1&&k!=='menu'?'s':''):''}).filter(Boolean).join(' · ')}</span></div>${ko?`<span class="tag ko">${ko} non conforme${ko>1?'s':''}</span>`:'<span class="tag ok">Conforme</span>'}</button>`}).join(''):'<div class="empty">Le classeur est vide pour l’instant.</div>';
+  search();
+}
+function search(){
+  const q=$('#q').value.trim().toLowerCase();const out=$('#qres');
+  if(q.length<2){out.innerHTML='';return}
+  const hit=E.filter(e=>(e.k==='etiq'||e.k==='recep')&&[e.prod,e.four,e.lot].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.d.localeCompare(a.d));
+  if(!hit.length){out.innerHTML='<div class="empty">Aucun produit trouvé.</div>';return}
+  out.innerHTML=hit.map(e=>{const used=E.filter(m=>m.k==='menu').flatMap(m=>(m.plats||[]).filter(p=>p.ing.includes(e.id)).map(p=>frShort(m.d)+' : '+p.nom));
+    return `<div class="item"><div class="h">${esc(frShort(e.d))}</div><div><div class="t">${esc(e.k==='etiq'?'Étiquette · ':'Livraison · ')}${esc(e.prod||'')}</div><div class="s">${esc([e.four,e.lot?'lot '+e.lot:'',e.dlc?'DLC '+frShort(e.dlc):''].filter(Boolean).join(' · '))}</div>${e.k==='etiq'?`<div class="s"><b>Utilisé dans :</b> ${esc(used.join(' · ')||'aucun plat relié')}</div>`:''}${(e.photos||[]).length?`<div class="thumbs">${e.photos.map(p=>`<img src="${p}" alt="Photo">`).join('')}</div>`:''}</div><div></div></div>`}).join('');
+}
+
+/* ---------- rapport de contrôle ---------- */
+function report(from,to){
+  if(from>to)[from,to]=[to,from];
+  const L=E.filter(e=>e.d>=from&&e.d<=to);
+  const ds=[...new Set(L.map(e=>e.d))].sort();
+  const ko=L.filter(isKO);
+  const cell=v=>esc(v??'');
+  let h=`<div class="tools"><button class="btn" id="rPrint">Imprimer / PDF</button><button class="btn sec" id="rClose">Fermer le rapport</button></div>
+  <h1>Registre d'hygiène · ${cell(S.nom||'Mon établissement')}</h1>
+  <p>${cell(S.adr)}${S.siret?' · SIRET '+cell(S.siret):''}<br>Période du ${cell(frDate(from))} au ${cell(frDate(to))} · édité le ${cell(frDate(today()))} à ${hm()}</p>
+  <h2>Synthèse</h2>
+  <table><tr><th>Jours tenus</th><th>Relevés de température</th><th>Livraisons</th><th>Étiquettes conservées</th><th>Menus</th><th>Non-conformités</th></tr>
+  <tr><td>${ds.length}</td><td>${L.filter(e=>e.k==='temp').length}</td><td>${L.filter(e=>e.k==='recep').length}</td><td>${L.filter(e=>e.k==='etiq').length}</td><td>${L.filter(e=>e.k==='menu').length}</td><td class="${ko.length?'ko':''}">${ko.length}</td></tr></table>
+  <h2>Non-conformités et actions correctives</h2>
+  ${ko.length?`<div class="scroll"><table><tr><th>Date</th><th>Heure</th><th>Objet</th><th>Constat</th><th>Action corrective</th></tr>${ko.map(e=>`<tr><td>${cell(frShort(e.d))}</td><td>${cell(e.t)}</td><td>${e.k==='temp'?'Température · '+cell(e.eqNom):'Livraison · '+cell(e.four)}</td><td>${e.k==='temp'?cell(fmtT(e.v))+' (seuil '+cell(fmtT(e.seuil))+')':cell(e.prod)}</td><td class="${e.act?'':'ko'}">${cell(e.act||'Non renseignée')}</td></tr>`).join('')}</table></div>`:'<p>Aucune non-conformité enregistrée sur la période.</p>'}
+  <h2>Relevés de températures</h2>`;
+  const eqs=[...new Map(L.filter(e=>e.k==='temp').map(e=>[e.eq,e.eqNom])).entries()];
+  h+=eqs.length?`<div class="scroll"><table><tr><th>Date</th>${eqs.map(([,n])=>`<th>${cell(n)}</th>`).join('')}</tr>${ds.map(d=>`<tr><td>${cell(frShort(d))}</td>${eqs.map(([id])=>{const r=L.filter(e=>e.d===d&&e.k==='temp'&&e.eq===id);return`<td>${r.map(e=>`<span class="${e.ok?'':'ko'}">${e.moNom?cell(e.moNom)+', ':''}${cell(e.t)} · ${cell(fmtT(e.v))}</span>`).join('<br>')||'–'}</td>`}).join('')}</tr>`).join('')}</table></div>`:'<p>Aucun relevé sur la période.</p>';
+  h+=`<h2>Traçabilité jour par jour</h2>`;
+  ds.forEach(d=>{const D=L.filter(e=>e.d===d).sort((a,b)=>a.t.localeCompare(b.t));const R=D.filter(e=>e.k==='recep'),T=D.filter(e=>e.k==='etiq'),M=D.filter(e=>e.k==='menu');if(!R.length&&!T.length&&!M.length)return;
+    h+=`<div class="day-block"><h3>${cell(frDate(d))}</h3>`;
+    R.forEach(e=>{h+=`<p><b>Livraison ${cell(e.t)}</b> · ${cell(e.four)}${e.prod?' · '+cell(e.prod):''}${e.tp!=null?' · produit à '+cell(fmtT(e.tp)):''} · ${e.ok===false?'<span class="ko">Non conforme : '+cell(e.act)+'</span>':'acceptée'}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Bon de livraison">`).join('')}</div>`:''}`});
+    T.forEach(e=>{h+=`<p><b>Produit entamé ${cell(e.t)}</b> · ${cell(e.prod)}${e.four?' · '+cell(e.four):''}${e.lot?' · lot '+cell(e.lot):''}${e.dlc?' · DLC '+cell(frShort(e.dlc)):''}</p>${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Étiquette">`).join('')}</div>`:''}`});
+    M.forEach(e=>{h+=`<p><b>Menu du jour</b></p>${(e.plats||[]).length?`<table><tr><th>Plat</th><th>Produits utilisés (lot)</th></tr>${e.plats.map(p=>`<tr><td>${cell(p.nom)}</td><td>${cell(p.ing.map(id=>{const x=E.find(y=>y.id===id);return x?(x.prod||'Produit')+(x.lot?' ('+x.lot+')':''):'produit supprimé'}).join(', ')||'non renseigné')}</td></tr>`).join('')}</table>`:''}${(e.photos||[]).length?`<div class="ph">${e.photos.map(p=>`<img src="${p}" alt="Menu">`).join('')}</div>`:''}`});
+    h+='</div>'});
+  if(!ds.length)h+='<p>Aucun enregistrement sur la période.</p>';
+  h+=`<p style="margin-top:24px;font-size:13px;color:#555">Document établi à partir des enregistrements tenus par l'exploitant. Outil mis à disposition par l'UMIH 43.</p>`;
+  $('#report').innerHTML=h;document.body.classList.add('rep');window.scrollTo(0,0);
+}
+$('#report').addEventListener('click',ev=>{
+  if(ev.target.id==='rClose'){document.body.classList.remove('rep')}
+  if(ev.target.id==='rPrint'){try{window.print()}catch(x){toast('Impression indisponible ici : ouvrez l’outil dans votre navigateur.')}}
+});
+
+/* ---------- réglages ---------- */
+function renderReglages(){
+  $('#sNom').value=S.nom;$('#sAdr').value=S.adr;$('#sSiret').value=S.siret;
+  $('#equips').innerHTML=S.equip.map((q,i)=>`<div class="equip"><input type="text" value="${esc(q.nom)}" data-qi="${i}" data-f="nom" aria-label="Nom de l'appareil"><select data-qi="${i}" data-f="type" aria-label="Type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${k===q.type?' selected':''}>${t.lab}</option>`).join('')}</select><input type="text" inputmode="decimal" value="${String(q.seuil).replace('.',',')}" data-qi="${i}" data-f="seuil" aria-label="Seuil en °C"><button data-rmq="${i}" aria-label="Supprimer l'appareil">×</button></div>`).join('');
+  $('#adhInfo').innerHTML=adhHTML();
+  $('#moms').innerHTML=(S.moments||[]).map((m,i)=>`<div class="moments"><input type="text" value="${esc(m.nom)}" data-mi="${i}" data-f="nom" aria-label="Nom du moment"><input type="time" value="${esc(m.h)}" data-mi="${i}" data-f="h" aria-label="Heure du rappel"><button data-rmm="${i}" aria-label="Supprimer ce moment">×</button></div>`).join('')||'<p style="color:var(--mut)">Aucun moment défini.</p>';
+  $('#gcal').innerHTML=(S.moments||[]).map(m=>`<a class="btn sec small" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(gcalUrl(m))}">${esc(m.nom)} · ${esc(m.h)}</a>`).join('');
+  const n=E.reduce((s,e)=>s+(e.photos||[]).reduce((a,p)=>a+p.length,0),0);
+  $('#usage').textContent=E.length+' enregistrements · photos ≈ '+(n*0.75/1048576).toFixed(1).replace('.',',')+' Mo';
+}
+const APP_URL=/^https?:$/.test(location.protocol)?location.href.split('#')[0].split('?')[0]:'';
+const stamp=(d,h)=>d.replace(/-/g,'')+'T'+h.replace(':','')+'00';
+const plusMin=(h,n)=>{const t=mins(h)+n;return pad(Math.floor(t/60)%24)+':'+pad(t%60)};
+function gcalUrl(m){const d=today();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Relevé des températures · '+m.nom)+'&dates='+stamp(d,m.h)+'/'+stamp(d,plusMin(m.h,10))+'&ctz=Europe/Paris&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('Ouvrez Mon registre hygiène et relevez vos frigos.'+(APP_URL?' '+APP_URL:''))}
+function icsText(){const d=today(),now=new Date(),z=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UMIH 43//Mon registre hygiene//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  (S.moments||[]).forEach(m=>{L.push('BEGIN:VEVENT','UID:registre-'+m.id+'-'+mins(m.h)+'@umih43','DTSTAMP:'+z,'DTSTART:'+stamp(d,m.h),'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Relevé des températures · '+m.nom,'DESCRIPTION:Ouvrez Mon registre hygiène et relevez vos frigos.'+(APP_URL?' '+APP_URL:''),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:Relevé des températures · '+m.nom,'END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
+const saveS=async()=>{await DB.set('settings',S);$('#estab').textContent=S.nom||'Mon établissement'};
+['sNom','sAdr','sSiret'].forEach(id=>$('#'+id).addEventListener('change',e=>{S[{sNom:'nom',sAdr:'adr',sSiret:'siret'}[id]]=e.target.value.trim();saveS()}));
+$('#equips').addEventListener('change',ev=>{const i=ev.target.dataset.qi;if(i==null)return;const f=ev.target.dataset.f;let v=ev.target.value;if(f==='seuil'){v=num(v);if(v==null)return renderReglages()}S.equip[i][f]=v;if(f==='type'){S.equip[i].seuil={froid:4,congel:-18,chaud:63}[v];renderReglages()}saveS()});
+$('#equips').addEventListener('click',ev=>{const i=ev.target.dataset.rmq;if(i==null)return;S.equip.splice(+i,1);saveS();renderReglages()});
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.add;const n=S.equip.filter(q=>q.type===t).length+1;S.equip.push({id:uid(),nom:{froid:'Frigo',congel:'Congélateur',chaud:'Bain-marie'}[t]+(n>1?' '+n:''),type:t,seuil:{froid:4,congel:-18,chaud:63}[t]});saveS();renderReglages()}));
+$('#exp').addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify({v:1,settings:S,entries:E})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='registre-hygiene-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Sauvegarde téléchargée.')}catch(x){toast('Téléchargement indisponible ici.')}});
+$('#imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.entries))throw 0;for(const e of j.entries){await DB.put(e)}if(j.settings){S=j.settings;await saveS()}E=await DB.all();render();toast(j.entries.length+' enregistrements restaurés.')}catch(x){toast('Ce fichier n’est pas une sauvegarde valide.')}ev.target.value=''});
+$('#moms').addEventListener('change',ev=>{const i=ev.target.dataset.mi;if(i==null)return;const v=ev.target.value.trim();if(!v)return renderReglages();S.moments[i][ev.target.dataset.f]=v;S.moments.sort((a,b)=>mins(a.h)-mins(b.h));saveS();renderReglages()});
+$('#moms').addEventListener('click',ev=>{const i=ev.target.dataset.rmm;if(i==null)return;S.moments.splice(+i,1);saveS();renderReglages()});
+$('#addMom').addEventListener('click',()=>{S.moments=S.moments||[];S.moments.push({id:uid(),nom:'Relevé',h:'15:00'});S.moments.sort((a,b)=>mins(a.h)-mins(b.h));saveS();renderReglages()});
+$('#ics').addEventListener('click',()=>{if(!(S.moments||[]).length){toast('Ajoutez d’abord un moment de relevé.');return}try{const blob=new Blob([icsText()],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rappels-registre-hygiene.ics';document.body.appendChild(a);a.click();a.remove();toast('Ouvrez le fichier pour ajouter les rappels à votre agenda.')}catch(x){toast('Indisponible ici : ouvrez l’outil dans votre navigateur.')}});
+let wipeArm=0;
+$('#wipe').addEventListener('click',async ev=>{if(Date.now()-wipeArm>4000){wipeArm=Date.now();ev.target.textContent='Appuyez encore pour confirmer l’effacement';return}await DB.clear();E=[];ev.target.textContent='Effacer toutes les données de ce téléphone';render();toast('Données effacées.')});
+
+/* ---------- navigation ---------- */
+function render(){
+  ['jour','classeur','reglages'].forEach(v=>$('#v-'+v).hidden=v!==view);
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('header .datebar').style.display=view==='jour'?'':'none';
+  if(view==='jour')renderJour();if(view==='classeur')renderClasseur();if(view==='reglages')renderReglages();
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.body.classList.remove('rep');render();window.scrollTo(0,0)}));
+$('#prev').addEventListener('click',()=>{day=addDays(day,-1);render()});
+$('#next').addEventListener('click',()=>{day=addDays(day,1);render()});
+$('#day').addEventListener('change',e=>{if(e.target.value){day=e.target.value;render()}});
+document.addEventListener('click',async ev=>{
+  if(ev.target.id==='gGo'){const si=$('#gSiret').value.replace(/\D/g,''),em=$('#gMail').value.trim();const m=$('#gMsg');
+    if(si.length!==14){m.textContent=WHY.siret;return}if(em.indexOf('@')<1){m.textContent='Saisissez l’e-mail de votre adhésion.';return}
+    ev.target.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';
+    try{const a=await verifyAccess(si,em);if(a.actif){toast('Bienvenue'+(a.enseigne?' '+a.enseigne:'')+' ! Votre registre est activé.');render()}else{m.style.color='var(--bad)';m.textContent=WHY[a.raison]||WHY.inactif;ACC=null;await DB.set('acces',null)}}
+    catch(x){m.style.color='var(--bad)';m.textContent='Pas de connexion ou service indisponible. Réessayez.'}
+    ev.target.disabled=false;return}
+  if(ev.target.id==='gRetry'||ev.target.id==='gRetry2'){try{await verifyAccess(ACC.siret,ACC.email);render();toast(ACC.actif?'Adhésion vérifiée : saisie ouverte.':WHY[ACC.raison]||WHY.inactif)}catch(x){toast('Pas de connexion : réessayez plus tard.')}return}
+  if(ev.target.id==='gReset'){ACC=null;await DB.set('acces',null);view='jour';render();return}
+  const mb=ev.target.closest('[data-mom]');if(mb){openForm('temp',null,mb.dataset.mom);return}
+  const o=ev.target.closest('[data-open]');if(o){openForm(o.dataset.open);return}
+  const ed=ev.target.closest('[data-edit]');if(ed){const e=E.find(x=>x.id===ed.dataset.edit);if(e)openForm(e.k,e);return}
+  const g=ev.target.closest('[data-goto]');if(g){day=g.dataset.goto;view='jour';render();window.scrollTo(0,0);return}
+  if(ev.target.id==='clearDemo'){for(const e of E.filter(x=>x.demo))await DB.del(e.id);E=E.filter(x=>!x.demo);render();toast('Exemples effacés. À vous de jouer.')}
+});
+$('#mkReport').addEventListener('click',()=>report($('#rFrom').value||today(),$('#rTo').value||today()));
+$('#q').addEventListener('input',search);
+
+/* ---------- exemples (marqués demo, effaçables) ---------- */
+function sketch(title,lines,color){const l=lines.map((t,i)=>`<text x="24" y="${92+i*30}" font-size="20" fill="#333">${t}</text>`).join('');return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="${130+lines.length*30}"><rect width="100%" height="100%" fill="#fff"/><rect width="100%" height="56" fill="${color}"/><text x="24" y="37" font-size="22" font-family="Arial" font-weight="bold" fill="#fff">${title}</text><g font-family="Arial">${l}</g></svg>`)}
+function seed(){
+  const t=today(),y=addDays(t,-1),y2=addDays(t,-2);
+  const et1={id:'d-e1',demo:1,d:y,t:'09:40',k:'etiq',prod:'Crème liquide 35 %',four:'Laiterie du Velay',lot:'L2318',dlc:addDays(t,6),photos:[sketch('CRÈME 35 %',['Lot L2318','À consommer jusqu’au '+frShort(addDays(t,6)),'FR 43.157.001 CE'],'#0b5d63')]};
+  const et2={id:'d-e2',demo:1,d:t,t:'08:50',k:'etiq',prod:'Épaule de veau',four:'Boucherie Martin',lot:'V0412',dlc:addDays(t,3),photos:[sketch('VEAU · ÉPAULE',['Né, élevé, abattu : France','Lot V0412','DLC '+frShort(addDays(t,3))],'#8a2b1d')]};
+  return[
+    {id:'d-t1',demo:1,mo:'m1',moNom:'Début de service',d:y2,t:'10:30',k:'temp',eq:'f1',eqNom:'Frigo',seuil:4,type:'froid',v:3.4,ok:true,act:''},
+    {id:'d-t2',demo:1,mo:'m1',moNom:'Début de service',d:y2,t:'10:31',k:'temp',eq:'c1',eqNom:'Congélateur',seuil:-18,type:'congel',v:-19,ok:true,act:''},
+    {id:'d-t3',demo:1,mo:'m1',moNom:'Début de service',d:y,t:'10:35',k:'temp',eq:'f1',eqNom:'Frigo',seuil:4,type:'froid',v:6.2,ok:false,act:'Porte mal fermée ; produits déplacés, nouveau relevé à 11 h 30 : 3,8 °C'},
+    {id:'d-t4',demo:1,mo:'m1',moNom:'Début de service',d:y,t:'10:36',k:'temp',eq:'c1',eqNom:'Congélateur',seuil:-18,type:'congel',v:-18.5,ok:true,act:''},
+    {id:'d-r1',demo:1,d:y,t:'09:30',k:'recep',four:'Laiterie du Velay',prod:'crème, beurre, œufs',tp:3.1,ok:true,act:'',photos:[sketch('BON DE LIVRAISON n° 4471',['Laiterie du Velay','Crème 35 % 1 L × 2  lot L2318','Beurre doux 500 g × 2','Œufs cat. A × 30'],'#33525a')]},
+    et1,
+    {id:'d-t5',demo:1,mo:'m1',moNom:'Début de service',d:t,t:'10:20',k:'temp',eq:'f1',eqNom:'Frigo',seuil:4,type:'froid',v:3.6,ok:true,act:''},
+    {id:'d-r2',demo:1,d:t,t:'08:45',k:'recep',four:'Boucherie Martin',prod:'épaule de veau 3 kg',tp:2.4,ok:true,act:'',photos:[sketch('FACTURE F-2291',['Boucherie Martin','Épaule de veau 3,0 kg  lot V0412','Origine France'],'#5b3a29')]},
+    et2,
+    {id:'d-m1',demo:1,d:t,t:'10:15',k:'menu',plats:[{nom:'Blanquette de veau',ing:['d-e2','d-e1']},{nom:'Crème brûlée',ing:['d-e1']}],photos:[sketch('MENU DU JOUR',['Blanquette de veau','Riz pilaf','Crème brûlée'],'#1b2a2e')]}];
+}
+
+/* ---------- démarrage ---------- */
+(async()=>{
+  await DB.open();
+  S=await DB.get('settings').catch(()=>null)||JSON.parse(JSON.stringify(DEFAULT));
+  E=await DB.all().catch(()=>[]);
+  if(!E.length&&!(await DB.get('seeded').catch(()=>false))){for(const e of seed())await DB.put(e).catch(()=>{});E=await DB.all().catch(()=>seed());await DB.set('seeded',true).catch(()=>{})}
+  ACC=await DB.get('acces').catch(()=>null)||null;
+  if(!S.moments){S.moments=JSON.parse(JSON.stringify(MOMS));await DB.set('settings',S).catch(()=>{})}
+  $('#estab').textContent=S.nom||'Mon établissement';
+  render();
+  setInterval(()=>{if(view==='jour'&&!dlg.open)renderJour()},60000);
+  refreshAccess();window.addEventListener('online',refreshAccess);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAccess()});
+  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(x){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
+})();
+}
+</script>
+</body>
+</html>
