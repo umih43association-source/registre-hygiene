@@ -273,6 +273,15 @@ dialog#dlg{max-width:none;width:100%;height:100dvh;max-height:none;margin:0;bord
 #v-classeur #rPer button[aria-pressed=true],#v-classeur #rMod button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
 #v-classeur .btn{min-height:48px;border-radius:14px}
 #rDates[hidden]{display:none!important}
+
+.info{background:#fff;border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:14px;padding:18px;margin-bottom:14px}
+.info h3{margin:0;color:var(--pri);font-size:22px}.info .sub{margin:2px 0 10px;color:var(--mut)}
+.info h4{margin:16px 0 6px;font-size:16px;color:var(--pri)}
+.info p,.info li{text-align:justify;hyphens:auto;font-size:15px;line-height:1.55}
+.info ul{margin:6px 0;padding-left:20px}.info li{margin:5px 0}
+.warnbox,.okbox{border-radius:10px;padding:10px 12px;font-size:15px;text-align:justify;margin:6px 0 4px}
+.warnbox{background:color-mix(in srgb,var(--bad) 9%,transparent);border:1px solid var(--bad)}
+.okbox{background:color-mix(in srgb,var(--pri) 8%,transparent);border:1px solid var(--pri)}
 </style>
 </head>
 <body>
@@ -342,6 +351,7 @@ dialog#dlg{max-width:none;width:100%;height:100dvh;max-height:none;margin:0;bord
       <button class="btn sec small" data-add="chaud">+ Maintien au chaud</button>
     </div>
   </div>
+  <div class="card" id="cInstall"></div>
   <div class="card" id="cNet">
     <h3 style="font-size:19px">Mon plan de nettoyage et désinfection</h3>
     <p style="color:var(--mut);font-size:15px;margin:6px 0 0">Pour chaque tâche : fréquence, produit, concentration et temps de contact. Complétez avec les indications de l'étiquette de vos produits.</p>
@@ -477,15 +487,33 @@ async function refreshAccess(){
   if(!API_URL||!ACC||!ACC.siret||ACC.checked===today()||!navigator.onLine)return;
   try{await verifyAccess(ACC.siret,ACC.email);render()}catch(x){}
 }
+const IS_APP=()=>{try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(x){return false}};
+function infoHTML(){
+  const warn=IS_APP()?'<div class="okbox"><b>Vous utilisez l’application installée.</b> C’est la bonne façon de l’utiliser : ouvrez toujours Hygipilot depuis son icône.</div>':'<div class="warnbox"><b>Installez d’abord l’application, puis saisissez vos relevés.</b> Si vous saisissez ici puis installez ensuite, vos données ne seront pas retrouvées dans l’application installée.</div>';
+  return`<div class="info"><h3>Bienvenue sur Hygipilot</h3><p class="sub">À lire avant de commencer (une minute).</p>${warn}
+  <h4>1. Installez l’application sur votre téléphone ou votre tablette</h4>
+  <ul><li><b>iPhone et iPad :</b> ouvrez cette page dans Safari, touchez le bouton Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».</li>
+  <li><b>Android (téléphone et tablette) :</b> ouvrez cette page dans Chrome, touchez le menu ⋮, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>
+  <li><b>Ordinateur :</b> dans Chrome ou Edge, cliquez sur l’icône d’installation à droite de la barre d’adresse (facultatif).</li></ul>
+  <p>Ouvrez ensuite toujours Hygipilot depuis l’icône de votre écran d’accueil.</p>
+  <h4>2. Vos données restent sur votre appareil</h4>
+  <ul><li>Vos relevés, photos, menus et étiquettes sont enregistrés <b>uniquement sur cet appareil</b>. L’UMIH 43 ne les collecte pas et ne peut pas les consulter.</li>
+  <li>Si vous <b>changez de téléphone</b> ou de navigateur, ou si vous effacez les données du navigateur, <b>vous perdez votre registre</b>.</li>
+  <li>Les données ne se partagent pas entre plusieurs appareils : un appareil, un registre.</li>
+  <li><b>Exportez régulièrement</b> votre registre en PDF ou en fichier Excel (onglet Classeur) pour en garder une copie. Une sauvegarde en ligne n’est pas encore disponible.</li></ul>
+  <h4>3. Votre adhésion</h4>
+  <p>Seuls votre SIRET et l’e-mail de votre adhésion sont envoyés à l’UMIH 43, uniquement pour vérifier que votre adhésion est à jour. Vos relevés ne sont jamais envoyés.</p></div>`;
+}
 function gateHTML(){
   const st=accessState();
   if(st.write){
     if(st.soon)return`<div class="lock"><b>Votre adhésion se termine le ${esc(frDate(ACC.fin))}.</b><br>Pensez à la renouveler pour garder votre registre actif.</div>`;
     return '';
   }
-  if(st.why==='none'||!ACC||!ACC.siret)return`<div class="gate"><h3>Activez votre registre</h3><p>Outil réservé aux adhérents UMIH 43 à jour de cotisation.</p>
+  if(st.why==='none'||!ACC||!ACC.siret)return`${infoHTML()}<div class="gate"><h3>Activez votre registre</h3><p>Outil réservé aux adhérents UMIH 43 à jour de cotisation.</p>
     <label for="gSiret">SIRET de l’établissement</label><input type="text" id="gSiret" inputmode="numeric" autocomplete="off" placeholder="14 chiffres">
     <label for="gMail">E-mail utilisé pour votre adhésion</label><input type="text" id="gMail" inputmode="email" autocomplete="email">
+    <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:500"><input type="checkbox" id="gOk" style="width:22px;height:22px;flex:none;margin-top:2px"><span>J’ai compris que mes données sont enregistrées uniquement sur cet appareil et que je les perds si je change d’appareil sans exporter mon registre.</span></label>
     <p id="gMsg" style="color:var(--bad);margin-top:8px"></p>
     <div class="row" style="margin-top:8px"><button class="btn" id="gGo">Activer</button></div></div>`;
   return`<div class="lock"><b>Saisie bloquée.</b> ${esc(WHY[st.why]||WHY.inactif)}<br>Vos enregistrements restent consultables et imprimables dans le Classeur.
@@ -774,7 +802,7 @@ $('#report').addEventListener('click',ev=>{
 function renderReglages(){
   $('#sNom').value=S.nom;$('#sAdr').value=S.adr;$('#sSiret').value=S.siret;
   $('#equips').innerHTML=S.equip.map((q,i)=>`<div class="equip"><input type="text" value="${esc(q.nom)}" data-qi="${i}" data-f="nom" aria-label="Nom de l'appareil"><select data-qi="${i}" data-f="type" aria-label="Type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${k===q.type?' selected':''}>${t.lab}</option>`).join('')}</select><input type="text" inputmode="decimal" value="${String(q.seuil).replace('.',',')}" data-qi="${i}" data-f="seuil" aria-label="Seuil en °C"><button data-rmq="${i}" aria-label="Supprimer l'appareil">×</button></div>`).join('');
-  $('#adhInfo').innerHTML=adhHTML();renderReglagesExtra();
+  $('#adhInfo').innerHTML=adhHTML();$('#cInstall').innerHTML=infoHTML();renderReglagesExtra();
   $('#moms').innerHTML=(S.moments||[]).map((m,i)=>`<div class="moments"><input type="text" value="${esc(m.nom)}" data-mi="${i}" data-f="nom" aria-label="Nom du moment"><input type="time" value="${esc(m.h)}" data-mi="${i}" data-f="h" aria-label="Heure du rappel"><button data-rmm="${i}" aria-label="Supprimer ce moment">×</button></div>`).join('')||'<p style="color:var(--mut)">Aucun moment défini.</p>';
   $('#gcal').innerHTML=(S.moments||[]).map(m=>`<a class="btn sec small" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(gcalUrl(m))}">${esc(m.nom)} · ${esc(m.h)}</a>`).join('');
   const n=E.reduce((s,e)=>s+(e.photos||[]).reduce((a,p)=>a+p.length,0),0);
@@ -815,6 +843,7 @@ $('#next').addEventListener('click',()=>{day=addDays(day,1);render()});
 $('#day').addEventListener('change',e=>{if(e.target.value){day=e.target.value;render()}});
 document.addEventListener('click',async ev=>{
   if(ev.target.id==='gGo'){const si=$('#gSiret').value.replace(/\D/g,''),em=$('#gMail').value.trim();const m=$('#gMsg');
+    if(!$('#gOk').checked){m.textContent='Cochez la case pour confirmer que vous avez compris où sont enregistrées vos données.';return}
     if(si.length!==14){m.textContent=WHY.siret;return}if(em.indexOf('@')<1){m.textContent='Saisissez l’e-mail de votre adhésion.';return}
     ev.target.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';
     try{const a=await verifyAccess(si,em);if(a.actif){toast('Bienvenue'+(a.enseigne?' '+a.enseigne:'')+' ! Votre registre est activé.');render()}else{m.style.color='var(--bad)';m.textContent=WHY[a.raison]||WHY.inactif;ACC=null;await DB.set('acces',null)}}
