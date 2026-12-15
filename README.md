@@ -30,3 +30,22 @@ Mise à jour : remplacer `index.html`, `sw.js` (version `registre-v6`), `README.
 - Le rapport s'imprime et s'exporte en PDF au format A4 (marges 12 mm, en-têtes de tableaux répétés, photos réduites).
 - **Menu du jour imprimable** (bouton « Imprimer le menu (A4) » sur le menu enregistré) : plats, allergènes et origine des viandes, avec le logo UMIH 43.
 - Pour obtenir un PDF : « Imprimer / PDF », puis « Enregistrer au format PDF » (ordinateur, Android) ou Partager, « Enregistrer dans Fichiers » (iPhone).
+
+## Version 9 : allergènes, dictée, étiquettes de traçabilité
+
+- **Allergènes en grille avec pictogrammes** : gluten, lait, œufs en premier (grandes tuiles), puis fruits à coque, poissons, moutarde, puis les autres. Les pictogrammes apparaissent aussi dans la liste des plats et sur le menu imprimable.
+- **Dictée vocale** (bouton micro) pour le nom du plat et le nom du produit ; sur les navigateurs sans dictée intégrée, un rappel invite à utiliser le micro du clavier.
+- **Étiquettes de traçabilité** depuis le menu du jour : bouton « Enregistrer et imprimer les étiquettes » ou « Étiquettes » sur un menu enregistré. Contenu : plat, date de préparation, date limite (à fixer par l'exploitant), allergènes en pictogrammes, origine des viandes et lots utilisés. Formats : 62 × 29 mm, 100 × 60 mm, planche A4. Impression via le navigateur (imprimante Wi-Fi, AirPrint, imprimante d'étiquettes ou PDF).
+
+Mise à jour : remplacer `index.html`, `sw.js` (version `registre-v9`) et `README.md`.
+
+## Version 9.1 : refonte visuelle
+
+- Accueil en deux blocs (« Au quotidien », « Cuisine et hygiène ») : chaque module a sa couleur (températures en bleu, livraison en bleu marine, étiquettes en rouge UMIH, menu en bordeaux, viandes en brique, nettoyage en bleu ciel, hygiène en indigo, cuisine en ambre), sans vert.
+- Chaque saisie s'ouvre en pleine page : bouton « Retour » (et bouton retour du téléphone), titre et bouton d'enregistrement aux couleurs du module, grand bouton fixe en bas de l'écran.
+- Libellés de champs en petites capitales, champs blancs arrondis, bandeau d'information teinté.
+
+## Version 10
+- Étiquettes : type d’étiquette (préparation maison, décongélation, congélation, produit entamé) avec DLC calculée, règle et source officielle affichées (instruction DGAL/SDSSA/2022-430, arrêté du 21 décembre 2009).
+- Classeur : registre exportable (PDF et fichier Excel/CSV), périodes 7 jours / 30 jours / 3 mois / 12 mois / dates, filtre par module.
+- Classeur et Réglages au nouveau style, textes justifiés ; rubrique « Sources réglementaires ».
