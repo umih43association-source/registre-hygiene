@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon registre hygiène</title>
+<title>Hygipilot by UMIH 43</title>
 <meta name="claude:search" content="Registre d'hygiène simplifié pour petit restaurant, food truck ou traiteur sans salarié. On note les températures des frigos, on photographie bons de livraison, étiquettes, viandes (origine, lot) et menu du jour, on suit le nettoyage, les contrôles d'hygiène, le refroidissement et la friture, et l'outil range tout dans un classeur journalier imprimable pour un contrôle sanitaire, avec des rappels quotidiens de relevé. Ressemble à un carnet HACCP ou un cahier de traçabilité sur téléphone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -278,7 +278,7 @@ dialog#dlg{max-width:none;width:100%;height:100dvh;max-height:none;margin:0;bord
 <body>
 <header>
   <div class="top">
-    <div><h1>Mon registre hygiène</h1><p id="estab">Mon établissement</p></div>
+    <div><h1>Hygipilot</h1><p id="estab">Mon établissement</p></div>
     <img src="logo-umih.png" alt="UMIH 43" class="logo">
   </div>
   <div class="datebar">
@@ -785,7 +785,7 @@ const stamp=(d,h)=>d.replace(/-/g,'')+'T'+h.replace(':','')+'00';
 const plusMin=(h,n)=>{const t=mins(h)+n;return pad(Math.floor(t/60)%24)+':'+pad(t%60)};
 function gcalUrl(m){const d=today();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Relevé des températures · '+m.nom)+'&dates='+stamp(d,m.h)+'/'+stamp(d,plusMin(m.h,10))+'&ctz=Europe/Paris&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('Ouvrez Mon registre hygiène et relevez vos frigos.'+(APP_URL?' '+APP_URL:''))}
 function icsText(){const d=today(),now=new Date(),z=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UMIH 43//Mon registre hygiene//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UMIH 43//Hygipilot//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
   (S.moments||[]).forEach(m=>{L.push('BEGIN:VEVENT','UID:registre-'+m.id+'-'+mins(m.h)+'@umih43','DTSTAMP:'+z,'DTSTART:'+stamp(d,m.h),'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:Relevé des températures · '+m.nom,'DESCRIPTION:Ouvrez Mon registre hygiène et relevez vos frigos.'+(APP_URL?' '+APP_URL:''),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:Relevé des températures · '+m.nom,'END:VALARM','END:VEVENT')});
   L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
 const saveS=async()=>{await DB.set('settings',S);$('#estab').textContent=S.nom||'Mon établissement'};

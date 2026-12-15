@@ -1,7 +1,7 @@
 {
-  "name": "Mon registre hygiène",
-  "short_name": "Registre",
-  "description": "Températures, livraisons, étiquettes et menu du jour : le registre d'hygiène simplifié.",
+  "name": "Hygipilot by UMIH 43",
+  "short_name": "Hygipilot",
+  "description": "Températures, livraisons, étiquettes et menu du jour : votre hygiène sous contrôle.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

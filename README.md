@@ -1,4 +1,4 @@
-# Mon registre hygiène (UMIH 43, version de test)
+# Hygipilot by UMIH 43 (registre d’hygiène et de traçabilité, version de test)
 
 Outil simplifié pour les très petites structures de la restauration : relevés de températures avec rappels quotidiens, photos des bons de livraison, des étiquettes et du menu du jour, et rapport imprimable pour un contrôle sanitaire.
 
