@@ -490,7 +490,7 @@ async function refreshAccess(){
 const IS_APP=()=>{try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(x){return false}};
 function infoHTML(){
   const warn=IS_APP()?'<div class="okbox"><b>Vous utilisez l’application installée.</b> C’est la bonne façon de l’utiliser : ouvrez toujours Hygipilot depuis son icône.</div>':'<div class="warnbox"><b>Installez d’abord l’application, puis saisissez vos relevés.</b> Si vous saisissez ici puis installez ensuite, vos données ne seront pas retrouvées dans l’application installée.</div>';
-  return`<div class="info"><h3>Bienvenue sur Hygipilot</h3><p class="sub">À lire avant de commencer (une minute).</p>${warn}
+  return`<div class="info"><h3>Bienvenue sur Hygipilot</h3><p class="sub">À lire avant de commencer (une minute).</p><p>Hygipilot est conçu pour les petites structures : sans salarié, ou avec un salarié en cuisine. Si vos besoins sont plus importants (plusieurs appareils partagés, sondes de température connectées, plusieurs établissements), l’UMIH 43 peut vous orienter vers ses partenaires.</p>${warn}
   <h4>1. Installez l’application sur votre téléphone ou votre tablette</h4>
   <ul><li><b>iPhone et iPad :</b> ouvrez cette page dans Safari, touchez le bouton Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».</li>
   <li><b>Android (téléphone et tablette) :</b> ouvrez cette page dans Chrome, touchez le menu ⋮, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li>
